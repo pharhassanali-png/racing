@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>سباق الطريق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /*
+   * This game commits to one visual world -- a night arcade racing cabinet --
+   * so the palette below is defined once, explicitly, with no light-mode
+   * variant. Every color used anywhere in the page (and the matching values
+   * drawn on the canvas in the script below) traces back to these tokens.
+   */
+  :root {
+    color-scheme: dark;
+    --bg-void: #0b0d12;      /* page ground behind everything */
+    --asphalt: #363c46;      /* road surface */
+    --grass: #2b6b34;        /* road shoulder */
+    --amber-signal: #ffca28; /* primary accent: CTA buttons, curb markers */
+    --amber-glow: #ffd96b;   /* lighter amber for glows and HUD readouts */
+    --sky-runner: #29b6f6;   /* the player's own car, and the shield color */
+    --violet-time: #ce93d8;  /* slow-motion power-up color */
+    --ink: #f4f6fa;          /* primary text */
+    --mist: #a7adba;         /* secondary / muted text */
+    --panel: rgba(11, 13, 18, 0.88);        /* overlay glass panel */
+    --panel-border: rgba(255, 202, 40, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-void);
+    font-family: "Cairo", Tahoma, "Segoe UI", Arial, sans-serif;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  #app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #gameCanvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    touch-action: none;
+  }
+  #hud {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 18px;
+    background: linear-gradient(to bottom, rgba(4,5,8,0.65), rgba(4,5,8,0));
+    color: var(--ink);
+    pointer-events: none;
+    z-index: 5;
+    gap: 8px;
+  }
+  .scoreRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--mist);
+    min-width: 78px;
+  }
+  .scoreRow .value {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--amber-glow);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  #turnBadge {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--amber-glow);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  #turnBadge.hidden { display: none; }
+  #statusStrip {
+    position: absolute;
+    top: 64px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 6;
+    pointer-events: none;
+    align-items: flex-end;
+  }
+  .statusBadge {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .statusBadge.hidden { display: none; }
+  #shieldBadge { color: var(--sky-runner); }
+  #slowmoBadge { color: var(--violet-time); }
+  #muteBtn {
+    position: absolute;
+    top: 64px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(20,22,28,0.55);
+    color: var(--ink);
+    font-size: 17px;
+    z-index: 7;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: radial-gradient(ellipse at 50% 38%, rgba(41,182,246,0.10), transparent 55%), var(--panel);
+    color: var(--ink);
+    text-align: center;
+    padding: 26px 24px;
+    z-index: 10;
+    overflow-y: auto;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 {
+    margin: 0;
+    font-family: "Lalezar", Tahoma, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    font-size: clamp(30px, 8vw, 50px);
+    color: var(--amber-signal);
+    text-shadow: 0 0 28px rgba(255, 202, 40, 0.35);
+    text-wrap: balance;
+  }
+  .overlay p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.9;
+    max-width: 400px;
+    color: var(--mist);
+  }
+  .bigBtn {
+    cursor: pointer;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 48px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--amber-signal);
+    color: #201a06;
+    box-shadow: 0 6px 0 #a97c10, 0 10px 24px rgba(255, 202, 40, 0.25);
+    transition: transform 0.05s;
+    touch-action: manipulation;
+  }
+  .bigBtn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a97c10, 0 4px 14px rgba(255, 202, 40, 0.2);
+  }
+  .bigBtn:focus-visible {
+    outline: 3px solid var(--sky-runner);
+    outline-offset: 3px;
+  }
+  .modeToggle {
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.06);
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .modeBtn {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 18px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--mist);
+    transition: background 0.15s, color 0.15s;
+  }
+  .modeBtn.active {
+    background: var(--amber-signal);
+    color: #201a06;
+  }
+  .nameFields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+  }
+  .nameFields.hidden { display: none; }
+  .nameFields input[type="text"] {
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: var(--ink);
+    text-align: center;
+    width: 100%;
+  }
+  .nameFields input[type="text"]::placeholder { color: var(--mist); }
+  .nameFields input[type="text"]:focus-visible {
+    outline: 2px solid var(--sky-runner);
+    outline-offset: 2px;
+  }
+  .linkBtn {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--mist);
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px;
+  }
+  .linkBtn:hover, .linkBtn:focus-visible { color: var(--amber-signal); }
+  .smallBtn {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 20px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--sky-runner);
+    color: #041824;
+    box-shadow: 0 4px 0 #157fab;
+  }
+  .smallBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #157fab; }
+  .smallBtn:disabled { opacity: 0.6; cursor: default; transform: none; }
+  #saveScoreForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+  }
+  #saveScoreForm.hidden { display: none; }
+  #saveScoreForm input[type="text"] {
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: var(--ink);
+    text-align: center;
+  }
+  .leaderboardList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 340px;
+    max-height: 42vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .leaderboardList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .leaderboardList li .rank { color: var(--amber-signal); font-weight: 800; min-width: 26px; }
+  .leaderboardList li .name { flex: 1; text-align: center; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leaderboardList li .meters { color: var(--amber-glow); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .leaderboardList li.empty { justify-content: center; color: var(--mist); }
+  #mobileControls {
+    position: absolute;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 22px;
+    z-index: 6;
+    pointer-events: none;
+    /* Force left-to-right order regardless of page text direction, so the
+       buttons always sit on the screen side matching the arrow they draw */
+    direction: ltr;
+  }
+  #mobileControls button {
+    pointer-events: auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(20,22,28,0.55);
+    color: var(--ink);
+    font-size: 26px;
+    line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    user-select: none;
+  }
+  #mobileControls button:active {
+    background: rgba(255,202,40,0.28);
+    border-color: rgba(255,202,40,0.5);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay:not(.hidden) { animation: fadeInPanel 0.22s ease-out; }
+  }
+  @keyframes fadeInPanel {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud">
+    <div class="scoreRow"><span>المسافة</span><span class="value" id="distanceValue">0 م</span></div>
+    <div class="scoreRow"><span>السرعة</span><span class="value" id="speedValue">×1.0</span></div>
+    <div class="scoreRow"><span>أفضل نتيجة</span><span class="value" id="bestValue">0 م</span></div>
+  </div>
+
+  <div id="turnBadge" class="hidden"></div>
+
+  <div id="statusStrip">
+    <span id="shieldBadge" class="statusBadge hidden">🛡 درع نشط</span>
+    <span id="slowmoBadge" class="statusBadge hidden">تبطيء</span>
+  </div>
+
+  <button type="button" id="muteBtn" aria-label="كتم/تشغيل الصوت">🔊</button>
+
+  <div id="startOverlay" class="overlay">
+    <h1>سباق الطريق</h1>
+
+    <div class="modeToggle" role="group" aria-label="نمط اللعب">
+      <button type="button" id="modeSingleBtn" class="modeBtn active">لاعب واحد</button>
+      <button type="button" id="modeTwoBtn" class="modeBtn">لاعبان بالتناوب</button>
+    </div>
+
+    <div id="twoPlayerNames" class="nameFields hidden">
+      <input type="text" id="player1NameInput" maxlength="16" placeholder="اسم اللاعب الأول">
+      <input type="text" id="player2NameInput" maxlength="16" placeholder="اسم اللاعب الثاني">
+    </div>
+
+    <p>تنقّل بين المسارات الثلاثة، اجمع النقاط والقدرات، وتفادَ السيارات القادمة أطول مدة ممكنة. استخدم سهمي يمين ويسار، أو الزرّين أسفل الشاشة، أو اسحب بإصبعك يمينًا ويسارًا.</p>
+
+    <button type="button" id="startBtn" class="bigBtn">ابدأ اللعب</button>
+    <button type="button" id="showLeaderboardBtn" class="linkBtn">لوحة الصدارة</button>
+  </div>
+
+  <div id="turnOverlay" class="overlay hidden">
+    <h1>تبديل الأدوار</h1>
+    <p id="turnMessage"></p>
+    <button type="button" id="nextTurnBtn" class="bigBtn"></button>
+  </div>
+
+  <div id="endOverlay" class="overlay hidden">
+    <h1 id="endTitle">انتهت الجولة!</h1>
+    <p id="endMessage"></p>
+    <div id="saveScoreForm" class="hidden">
+      <input type="text" id="saveNameInput" maxlength="16" placeholder="اكتب اسمك">
+      <button type="button" id="saveScoreBtn" class="smallBtn">حفظ في لوحة الصدارة</button>
+    </div>
+    <button type="button" id="restartBtn" class="bigBtn">حاول مرة أخرى</button>
+    <button type="button" id="backToMenuBtn" class="linkBtn">القائمة الرئيسية</button>
+  </div>
+
+  <div id="leaderboardOverlay" class="overlay hidden">
+    <h1>لوحة الصدارة</h1>
+    <ol id="leaderboardList" class="leaderboardList"></ol>
+    <button type="button" id="closeLeaderboardBtn" class="bigBtn">رجوع</button>
+  </div>
+
+  <div id="mobileControls">
+    <button type="button" id="leftBtn" aria-label="يسار">◀</button>
+    <button type="button" id="rightBtn" aria-label="يمين">▶</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/*
+ * Road racing game rendered on a single canvas.
+ * All game-feel tuning values are grouped at the top so they are easy to find and change.
+ * Movement is computed from elapsed time between frames (delta time), never from frame count,
+ * so the game runs at the same real-world speed regardless of the screen's refresh rate.
+ *
+ * Feature set: synthesized sound effects (Web Audio API, no audio files), two temporary
+ * power-ups (a one-hit shield and a rival-car slow-motion), a locally persisted leaderboard
+ * (localStorage, with player names), and a same-device two-player alternating-turns mode.
+ */
+
+// ---------------------------------------------------------------------------
+// Tunable configuration
+// ---------------------------------------------------------------------------
+const LANE_COUNT = 3;                  // number of lanes on the road
+const INITIAL_SPEED = 240;             // world scroll speed at round start, px/second
+const SPEED_INCREASE_PER_SECOND = 6;   // how much scroll speed grows per second played, px/second^2
+const MAX_SPEED = 820;                 // scroll speed cap, px/second
+const ROW_SPACING = 260;               // vertical distance between spawned obstacle rows, world px
+const DISTANCE_SCALE = 0.06;           // converts scrolled px into the displayed "meters" score
+const PLAYER_LANE_CHANGE_SPEED = 1000; // how fast the player slides sideways between lanes, px/second
+const MAX_FRAME_DT = 0.05;             // clamp on elapsed time per frame, seconds (avoids big jumps
+                                        // if the tab was backgrounded and the browser drops frames)
+const HITBOX_SHRINK = 0.16;            // fraction shaved off each car's collision box per axis, so a
+                                        // close-but-clean pass is not counted as a collision
+const SWIPE_THRESHOLD = 40;            // px of horizontal drag needed to trigger a lane change
+const ROAD_MAX_WIDTH = 520;            // road never gets wider than this, px
+const ROAD_WIDTH_RATIO = 0.9;          // otherwise the road is this fraction of the screen width
+
+const COIN_BONUS_METERS = 25;          // score bonus for collecting one coin
+const SLOWMO_DURATION = 3;             // seconds a slow-motion power-up lasts, per the spec
+const SLOWMO_FACTOR = 0.35;            // rival cars (and their row's pickups / spawn cadence)
+                                        // move at this fraction of normal speed during slow-motion
+const SHIELD_GRACE_PERIOD = 0.5;       // seconds of invulnerability right after a shield absorbs a hit
+const COLLECTIBLE_POWERUP_CHANCE = 0.10; // probability a spawned row also drops a power-up in an open lane
+const COLLECTIBLE_COIN_CHANCE = 0.32;    // probability a spawned row also drops a coin in an open lane
+const FLOATING_TEXT_LIFETIME = 0.9;      // seconds a "+25" style popup stays on screen
+
+const LEADERBOARD_STORAGE_KEY = "roadRaceLeaderboard_v1";
+const LEADERBOARD_MAX_ENTRIES = 10;
+
+// ---------------------------------------------------------------------------
+// DOM references
+// ---------------------------------------------------------------------------
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const startOverlay = document.getElementById("startOverlay");
+const turnOverlay = document.getElementById("turnOverlay");
+const endOverlay = document.getElementById("endOverlay");
+const leaderboardOverlay = document.getElementById("leaderboardOverlay");
+const allOverlays = [startOverlay, turnOverlay, endOverlay, leaderboardOverlay];
+
+const modeSingleBtn = document.getElementById("modeSingleBtn");
+const modeTwoBtn = document.getElementById("modeTwoBtn");
+const twoPlayerNames = document.getElementById("twoPlayerNames");
+const player1NameInput = document.getElementById("player1NameInput");
+const player2NameInput = document.getElementById("player2NameInput");
+const startBtn = document.getElementById("startBtn");
+const showLeaderboardBtn = document.getElementById("showLeaderboardBtn");
+
+const turnMessage = document.getElementById("turnMessage");
+const nextTurnBtn = document.getElementById("nextTurnBtn");
+
+const endTitle = document.getElementById("endTitle");
+const endMessage = document.getElementById("endMessage");
+const saveScoreForm = document.getElementById("saveScoreForm");
+const saveNameInput = document.getElementById("saveNameInput");
+const saveScoreBtn = document.getElementById("saveScoreBtn");
+const restartBtn = document.getElementById("restartBtn");
+const backToMenuBtn = document.getElementById("backToMenuBtn");
+
+const leaderboardList = document.getElementById("leaderboardList");
+const closeLeaderboardBtn = document.getElementById("closeLeaderboardBtn");
+
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
+const muteBtn = document.getElementById("muteBtn");
+
+const turnBadge = document.getElementById("turnBadge");
+const shieldBadge = document.getElementById("shieldBadge");
+const slowmoBadge = document.getElementById("slowmoBadge");
+
+const hud = {
+  distance: document.getElementById("distanceValue"),
+  speed: document.getElementById("speedValue"),
+  best: document.getElementById("bestValue")
+};
+
+// ---------------------------------------------------------------------------
+// Mutable game state
+// Everything that changes during a round is declared here and zeroed together
+// in resetState(), so a new round never inherits leftovers from the last one.
+// ---------------------------------------------------------------------------
+let gameState = "start";  // "start" | "playing" | "gameover"
+let isPaused = false;     // true while the tab is hidden mid-round
+let rafId = null;         // current pending requestAnimationFrame handle, or null
+let lastTimestamp = null; // timestamp of the previous frame, or null right after a (re)start
+
+let displayWidth = 0, displayHeight = 0;
+let roadLeft = 0, roadWidth = 0, laneWidth = 0;
+
+let distancePx = 0;        // total world distance scrolled this round, in px (drives the score)
+let elapsedTime = 0;       // seconds played this round
+let currentSpeed = INITIAL_SPEED;
+let spawnAccumulator = 0;  // distance-based "spawn timer": accumulates px until a new row is due
+let obstacles = [];        // { laneIndex, x (lane center), y (center), width, height, color }
+let collectibles = [];     // { laneIndex, x, y, radius, type: "coin" | "shield" | "slowmo" }
+let floatingTexts = [];    // short-lived score/pickup popups: { text, x, y, life }
+
+let playerLaneIndex = 1;
+let playerX = 0, playerTargetX = 0, playerY = 0, playerWidth = 0, playerHeight = 0;
+
+let hasShield = false;       // true while a one-hit shield is held
+let invulnerableTimer = 0;   // grace period after the shield absorbs a hit
+
+let slowMoTimer = 0;         // seconds remaining of rival-car slow-motion
+
+let bestDistanceMeters = 0;  // kept only for this page session (an in-memory variable), resets on reload
+
+// Two-player alternating mode
+let gameMode = "single";           // "single" | "two"
+let currentTurn = 1;               // 1 or 2, only meaningful while gameMode === "two"
+let playerNames = { 1: "", 2: "" };
+let turnScores = { 1: 0, 2: 0 };
+
+// Sound
+let audioCtx = null;
+let soundEnabled = true;
+
+// Leaderboard (persisted locally) and the pending score of the round just finished
+let leaderboard = [];
+let pendingScoreToSave = null;
+let lastUsedName = "";
+
+// ---------------------------------------------------------------------------
+// Geometry helpers
+// ---------------------------------------------------------------------------
+function laneCenterX(index) {
+  return roadLeft + laneWidth * (index + 0.5);
+}
+
+function computeRoadGeometry() {
+  displayWidth = window.innerWidth;
+  displayHeight = window.innerHeight;
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.round(displayWidth * dpr);
+  canvas.height = Math.round(displayHeight * dpr);
+  canvas.style.width = displayWidth + "px";
+  canvas.style.height = displayHeight + "px";
+  // setTransform (not scale) so repeated resizes never compound the DPR scale
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  roadWidth = Math.min(displayWidth * ROAD_WIDTH_RATIO, ROAD_MAX_WIDTH);
+  roadLeft = (displayWidth - roadWidth) / 2;
+  laneWidth = roadWidth / LANE_COUNT;
+
+  playerWidth = laneWidth * 0.5;
+  playerHeight = playerWidth * 1.75;
+  playerY = displayHeight - playerHeight - Math.max(28, displayHeight * 0.06);
+
+  // Re-anchor the player to the (possibly new) lane center. This is a geometry
+  // correction from a resize/orientation change, not a player move, so it snaps
+  // instead of sliding.
+  playerX = laneCenterX(playerLaneIndex);
+  playerTargetX = playerX;
+}
+
+// ---------------------------------------------------------------------------
+// Sound effects -- all synthesized with the Web Audio API, no audio files.
+// Every entry point is wrapped so a browser without Web Audio support (or a
+// user gesture requirement that hasn't been satisfied yet) simply plays no
+// sound instead of throwing.
+// ---------------------------------------------------------------------------
+function ensureAudioContext() {
+  if (!soundEnabled) return null;
+  try {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return null;
+      audioCtx = new Ctor();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  } catch (e) {
+    return null;
+  }
+}
+
+function playTone(freq, duration, options) {
+  const opts = options || {};
+  const type = opts.type || "sine";
+  const volume = opts.volume === undefined ? 0.2 : opts.volume;
+  const glideTo = opts.glideTo === undefined ? null : opts.glideTo;
+  const delay = opts.delay || 0;
+
+  const ctxA = ensureAudioContext();
+  if (!ctxA) return;
+  try {
+    const startTime = ctxA.currentTime + delay;
+    const osc = ctxA.createOscillator();
+    const gain = ctxA.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    if (glideTo !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), startTime + duration);
+    }
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain).connect(ctxA.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.02);
+  } catch (e) {
+    // synthesis failed on this device/browser -- fail silently, never break gameplay
+  }
+}
+
+function playNoiseBurst(duration, options) {
+  const opts = options || {};
+  const volume = opts.volume === undefined ? 0.3 : opts.volume;
+  const filterFreq = opts.filterFreq === undefined ? 900 : opts.filterFreq;
+  const delay = opts.delay || 0;
+
+  const ctxA = ensureAudioContext();
+  if (!ctxA) return;
+  try {
+    const startTime = ctxA.currentTime + delay;
+    const bufferSize = Math.max(1, Math.floor(ctxA.sampleRate * duration));
+    const buffer = ctxA.createBuffer(1, bufferSize, ctxA.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize); // decaying noise
+    }
+    const noise = ctxA.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctxA.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(filterFreq, startTime);
+    const gain = ctxA.createGain();
+    gain.gain.setValueAtTime(volume, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    noise.connect(filter).connect(gain).connect(ctxA.destination);
+    noise.start(startTime);
+  } catch (e) {
+    // synthesis failed on this device/browser -- fail silently, never break gameplay
+  }
+}
+
+function playCollisionSound() {
+  playNoiseBurst(0.35, { volume: 0.35, filterFreq: 500 });
+  playTone(90, 0.3, { type: "square", volume: 0.25, glideTo: 40 });
+}
+function playShieldBreakSound() {
+  playTone(520, 0.18, { type: "triangle", volume: 0.25, glideTo: 300 });
+  playNoiseBurst(0.12, { volume: 0.15, filterFreq: 1200, delay: 0.05 });
+}
+function playCollectSound(isPowerUp) {
+  if (isPowerUp) {
+    playTone(660, 0.12, { type: "sine", volume: 0.22 });
+    playTone(880, 0.16, { type: "sine", volume: 0.22, delay: 0.08 });
+  } else {
+    playTone(880, 0.1, { type: "sine", volume: 0.2, glideTo: 1200 });
+  }
+}
+function playGameOverSound() {
+  playTone(392, 0.18, { type: "triangle", volume: 0.22, delay: 0 });
+  playTone(330, 0.18, { type: "triangle", volume: 0.22, delay: 0.16 });
+  playTone(220, 0.32, { type: "triangle", volume: 0.22, delay: 0.32 });
+}
+
+muteBtn.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  muteBtn.textContent = soundEnabled ? "🔊" : "🔇";
+  if (!soundEnabled && audioCtx) {
+    try { audioCtx.suspend(); } catch (e) { /* ignore */ }
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Leaderboard persistence (localStorage). Wrapped in try/catch throughout so
+// private browsing modes, disabled storage, or a blocked quota degrade to an
+// in-memory-only leaderboard instead of breaking the game.
+// ---------------------------------------------------------------------------
+function loadLeaderboard() {
+  try {
+    const raw = localStorage.getItem(LEADERBOARD_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((e) => e && typeof e.name === "string" && typeof e.meters === "number")
+      .slice(0, LEADERBOARD_MAX_ENTRIES);
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLeaderboardToStorage() {
+  try {
+    localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(leaderboard));
+  } catch (e) {
+    // storage unavailable -- the leaderboard still works for this page session,
+    // it just will not survive a reload
+  }
+}
+
+function qualifiesForLeaderboard(meters) {
+  if (meters <= 0) return false;
+  if (leaderboard.length < LEADERBOARD_MAX_ENTRIES) return true;
+  return meters > leaderboard[leaderboard.length - 1].meters;
+}
+
+function addLeaderboardEntry(name, meters) {
+  const cleanName = (name || "").trim().slice(0, 16) || "لاعب";
+  leaderboard.push({ name: cleanName, meters: meters });
+  leaderboard.sort((a, b) => b.meters - a.meters);
+  leaderboard = leaderboard.slice(0, LEADERBOARD_MAX_ENTRIES);
+  saveLeaderboardToStorage();
+}
+
+function renderLeaderboardList() {
+  leaderboardList.innerHTML = "";
+  if (leaderboard.length === 0) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "لا توجد نتائج بعد -- كن أول من يسجّل!";
+    leaderboardList.appendChild(li);
+    return;
+  }
+  leaderboard.forEach((entry, index) => {
+    const li = document.createElement("li");
+
+    const rank = document.createElement("span");
+    rank.className = "rank";
+    rank.textContent = "#" + (index + 1);
+
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = entry.name;
+
+    const meters = document.createElement("span");
+    meters.className = "meters";
+    meters.textContent = entry.meters + " م";
+
+    li.appendChild(rank);
+    li.appendChild(name);
+    li.appendChild(meters);
+    leaderboardList.appendChild(li);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Overlay navigation -- exactly one of these is ever visible at a time.
+// ---------------------------------------------------------------------------
+function showOnlyOverlay(target) {
+  allOverlays.forEach((o) => o.classList.add("hidden"));
+  if (target) target.classList.remove("hidden");
+}
+
+// ---------------------------------------------------------------------------
+// Round lifecycle
+// ---------------------------------------------------------------------------
+function resetState() {
+  // Single place that zeroes every piece of round state.
+  distancePx = 0;
+  elapsedTime = 0;
+  currentSpeed = INITIAL_SPEED;
+  spawnAccumulator = 0;
+  obstacles = [];
+  collectibles = [];
+  floatingTexts = [];
+  hasShield = false;
+  invulnerableTimer = 0;
+  slowMoTimer = 0;
+  playerLaneIndex = 1;
+  playerX = laneCenterX(playerLaneIndex);
+  playerTargetX = playerX;
+  lastTimestamp = null;
+}
+
+function stopLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+function startLoop() {
+  // Cancel any pending frame first, so two loops can never run at once even if
+  // a start/next/restart button is pressed many times in a row.
+  stopLoop();
+  lastTimestamp = null;
+  rafId = requestAnimationFrame(gameLoop);
+}
+
+function defaultNameFor(playerNum) {
+  const input = playerNum === 1 ? player1NameInput : player2NameInput;
+  const raw = input.value.trim();
+  return raw || (playerNum === 1 ? "اللاعب الأول" : "اللاعب الثاني");
+}
+
+function setMode(mode) {
+  gameMode = mode;
+  modeSingleBtn.classList.toggle("active", mode === "single");
+  modeTwoBtn.classList.toggle("active", mode === "two");
+  twoPlayerNames.classList.toggle("hidden", mode !== "two");
+}
+
+function startGame() {
+  ensureAudioContext(); // warm up / resume audio from this user gesture
+  if (gameMode === "two") {
+    playerNames[1] = defaultNameFor(1);
+    playerNames[2] = defaultNameFor(2);
+    currentTurn = 1;
+    turnScores = { 1: 0, 2: 0 };
+  }
+  beginRound();
+}
+
+function restartSameSetup() {
+  ensureAudioContext();
+  if (gameMode === "two") {
+    currentTurn = 1;
+    turnScores = { 1: 0, 2: 0 };
+  }
+  beginRound();
+}
+
+function beginRound() {
+  resetState();
+  gameState = "playing";
+  isPaused = false;
+  showOnlyOverlay(null);
+  updateTurnBadge();
+  startLoop();
+}
+
+function updateTurnBadge() {
+  if (gameMode === "two") {
+    turnBadge.textContent = "دور: " + playerNames[currentTurn];
+    turnBadge.classList.remove("hidden");
+  } else {
+    turnBadge.classList.add("hidden");
+  }
+}
+
+function endGame() {
+  gameState = "gameover";
+  stopLoop(); // fully stop -- nothing keeps running in the background
+  playGameOverSound();
+
+  const distanceMeters = Math.floor(distancePx * DISTANCE_SCALE);
+
+  if (gameMode === "two") {
+    turnScores[currentTurn] = distanceMeters;
+    if (currentTurn === 1) {
+      showTurnTransition(distanceMeters);
+    } else {
+      finishTwoPlayerMatch();
+    }
+  } else {
+    let isNewBest = false;
+    if (distanceMeters > bestDistanceMeters) {
+      bestDistanceMeters = distanceMeters;
+      isNewBest = true;
+    }
+    updateHud(distanceMeters);
+    showSingleResults(distanceMeters, isNewBest);
+  }
+}
+
+function showTurnTransition(p1Distance) {
+  turnMessage.textContent =
+    "أنهى " + playerNames[1] + " جولته بمسافة " + p1Distance + " م. الدور الآن لـ " + playerNames[2] + ".";
+  nextTurnBtn.textContent = "ابدأ جولة " + playerNames[2];
+  currentTurn = 2; // advance now so the button handler only needs to start the round
+  showOnlyOverlay(turnOverlay);
+}
+
+function finishTwoPlayerMatch() {
+  const d1 = turnScores[1], d2 = turnScores[2];
+  const roundBest = Math.max(d1, d2);
+  if (roundBest > bestDistanceMeters) bestDistanceMeters = roundBest;
+
+  let resultText;
+  if (d1 === d2) {
+    resultText = "تعادل! كلا اللاعبين قطع " + d1 + " م.";
+  } else {
+    const winnerName = d1 > d2 ? playerNames[1] : playerNames[2];
+    resultText = "فاز " + winnerName + "! " + playerNames[1] + ": " + d1 + " م -- " + playerNames[2] + ": " + d2 + " م.";
+  }
+
+  endTitle.textContent = "انتهت المباراة!";
+  endMessage.textContent = resultText;
+  saveScoreForm.classList.add("hidden"); // names are already known, so we save both automatically
+  addLeaderboardEntry(playerNames[1], d1);
+  addLeaderboardEntry(playerNames[2], d2);
+  restartBtn.textContent = "العب مجددًا (نفس اللاعبين)";
+  updateHud(roundBest);
+  showOnlyOverlay(endOverlay);
+}
+
+function showSingleResults(distanceMeters, isNewBest) {
+  endTitle.textContent = "انتهت الجولة!";
+  endMessage.textContent = isNewBest
+    ? "قطعت " + distanceMeters + " م -- رقم قياسي جديد!"
+    : "قطعت " + distanceMeters + " م. أفضل نتيجة: " + bestDistanceMeters + " م";
+
+  if (qualifiesForLeaderboard(distanceMeters)) {
+    saveScoreForm.classList.remove("hidden");
+    saveNameInput.value = lastUsedName;
+    saveScoreBtn.disabled = false;
+    saveScoreBtn.textContent = "حفظ في لوحة الصدارة";
+    pendingScoreToSave = distanceMeters;
+  } else {
+    saveScoreForm.classList.add("hidden");
+    pendingScoreToSave = null;
+  }
+
+  restartBtn.textContent = "حاول مرة أخرى";
+  showOnlyOverlay(endOverlay);
+}
+
+saveScoreBtn.addEventListener("click", () => {
+  if (pendingScoreToSave === null) return;
+  const name = saveNameInput.value.trim() || "لاعب";
+  lastUsedName = name;
+  addLeaderboardEntry(name, pendingScoreToSave);
+  pendingScoreToSave = null;
+  saveScoreBtn.disabled = true;
+  saveScoreBtn.textContent = "تم الحفظ ✓";
+});
+
+// ---------------------------------------------------------------------------
+// Obstacle & collectible spawning
+// ---------------------------------------------------------------------------
+function shuffledLaneIndexes() {
+  const arr = Array.from({ length: LANE_COUNT }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function spawnRow() {
+  const laneIndexes = shuffledLaneIndexes();
+  // Fill between 1 and LANE_COUNT-1 lanes, so at least one lane always stays open.
+  const fillCount = 1 + Math.floor(Math.random() * (LANE_COUNT - 1));
+  const filledLanes = laneIndexes.slice(0, fillCount);
+  const openLanes = laneIndexes.slice(fillCount); // guaranteed at least one entry
+
+  const carHeight = laneWidth * 0.95;
+  const carWidth = laneWidth * 0.5;
+  const palette = ["#ef5350", "#42a5f5", "#ffca28", "#9ccc65", "#ab47bc", "#ff7043"];
+
+  for (const lane of filledLanes) {
+    obstacles.push({
+      laneIndex: lane,
+      x: laneCenterX(lane),
+      y: -carHeight / 2, // center y; starts fully above the visible canvas
+      width: carWidth,
+      height: carHeight,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
+
+  // Occasionally place a collectible in one of the lanes left open by this row,
+  // so picking it up always means threading the safe gap.
+  const roll = Math.random();
+  if (roll < COLLECTIBLE_POWERUP_CHANCE) {
+    const lane = openLanes[Math.floor(Math.random() * openLanes.length)];
+    const type = Math.random() < 0.5 ? "shield" : "slowmo";
+    collectibles.push({ laneIndex: lane, x: laneCenterX(lane), y: -carHeight / 2, radius: laneWidth * 0.22, type: type });
+  } else if (roll < COLLECTIBLE_POWERUP_CHANCE + COLLECTIBLE_COIN_CHANCE) {
+    const lane = openLanes[Math.floor(Math.random() * openLanes.length)];
+    collectibles.push({ laneIndex: lane, x: laneCenterX(lane), y: -carHeight / 2, radius: laneWidth * 0.16, type: "coin" });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Collision helpers
+// ---------------------------------------------------------------------------
+function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
+  return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+}
+
+function shrunkRect(centerX, centerY, w, h) {
+  const sw = w * (1 - HITBOX_SHRINK);
+  const sh = h * (1 - HITBOX_SHRINK);
+  return { x: centerX - sw / 2, y: centerY - sh / 2, w: sw, h: sh };
+}
+
+function addFloatingText(text, x, y) {
+  floatingTexts.push({ text: text, x: x, y: y, life: FLOATING_TEXT_LIFETIME });
+}
+
+function collectItem(item) {
+  if (item.type === "coin") {
+    distancePx += COIN_BONUS_METERS / DISTANCE_SCALE;
+    playCollectSound(false);
+    addFloatingText("+" + COIN_BONUS_METERS, item.x, item.y);
+  } else if (item.type === "shield") {
+    if (!hasShield) {
+      hasShield = true;
+      addFloatingText("درع!", item.x, item.y);
+    } else {
+      // already shielded -- don't waste the pickup, convert it to a coin bonus instead
+      distancePx += COIN_BONUS_METERS / DISTANCE_SCALE;
+      addFloatingText("+" + COIN_BONUS_METERS, item.x, item.y);
+    }
+    playCollectSound(true);
+  } else if (item.type === "slowmo") {
+    slowMoTimer = SLOWMO_DURATION; // refresh to the full duration rather than stacking
+    playCollectSound(true);
+    addFloatingText("تبطيء!", item.x, item.y);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Update
+// ---------------------------------------------------------------------------
+function update(dt) {
+  elapsedTime += dt;
+  currentSpeed = Math.min(MAX_SPEED, INITIAL_SPEED + SPEED_INCREASE_PER_SECOND * elapsedTime);
+
+  if (invulnerableTimer > 0) invulnerableTimer = Math.max(0, invulnerableTimer - dt);
+  if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - dt);
+
+  // The world (score, road-line scroll) always moves at full speed. Rival traffic --
+  // obstacles, the collectibles riding in the same row, and the spawn cadence -- can be
+  // slowed by the slow-motion power-up, per "تبطيء زمني ... للسيارات المنافسة".
+  const worldMoveDistance = currentSpeed * dt;
+  distancePx += worldMoveDistance;
+  const trafficMoveDistance = worldMoveDistance * (slowMoTimer > 0 ? SLOWMO_FACTOR : 1);
+
+  // Slide the player toward its target lane at a constant, time-based speed: this gives
+  // a smooth transition with no sudden jump between lanes.
+  const dx = playerTargetX - playerX;
+  const step = PLAYER_LANE_CHANGE_SPEED * dt;
+  if (Math.abs(dx) <= step) {
+    playerX = playerTargetX;
+  } else {
+    playerX += Math.sign(dx) * step;
+  }
+
+  const playerCenterY = playerY + playerHeight / 2;
+  const playerHitbox = shrunkRect(playerX, playerCenterY, playerWidth, playerHeight);
+
+  // Obstacles: advance, drop off-screen ones, check collisions.
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    const ob = obstacles[i];
+    ob.y += trafficMoveDistance;
+
+    if (ob.y - ob.height / 2 > displayHeight + 40) {
+      obstacles.splice(i, 1);
+      continue;
+    }
+
+    const obHitbox = shrunkRect(ob.x, ob.y, ob.width, ob.height);
+    if (rectsOverlap(playerHitbox.x, playerHitbox.y, playerHitbox.w, playerHitbox.h,
+                      obHitbox.x, obHitbox.y, obHitbox.w, obHitbox.h)) {
+      if (invulnerableTimer > 0) {
+        continue; // brief grace period right after a shield absorbed a hit
+      }
+      if (hasShield) {
+        hasShield = false;
+        invulnerableTimer = SHIELD_GRACE_PERIOD;
+        obstacles.splice(i, 1);
+        playShieldBreakSound();
+        addFloatingText("امتص الدرع الصدمة!", ob.x, ob.y);
+        continue;
+      }
+      playCollisionSound();
+      endGame();
+      return; // stop updating this frame once the round has ended
+    }
+  }
+
+  // Collectibles: advance, drop off-screen ones, check pickups.
+  for (let i = collectibles.length - 1; i >= 0; i--) {
+    const item = collectibles[i];
+    item.y += trafficMoveDistance;
+
+    if (item.y - item.radius > displayHeight + 40) {
+      collectibles.splice(i, 1);
+      continue;
+    }
+
+    const box = { x: item.x - item.radius, y: item.y - item.radius, w: item.radius * 2, h: item.radius * 2 };
+    if (rectsOverlap(playerHitbox.x, playerHitbox.y, playerHitbox.w, playerHitbox.h,
+                      box.x, box.y, box.w, box.h)) {
+      collectItem(item);
+      collectibles.splice(i, 1);
+    }
+  }
+
+  // Distance-based spawn timer, tied to the traffic speed so row spacing stays visually
+  // consistent during slow-motion. A while loop (not if) covers the rare case where more
+  // than one row's worth of distance passes in a single frame.
+  spawnAccumulator += trafficMoveDistance;
+  while (spawnAccumulator >= ROW_SPACING) {
+    spawnAccumulator -= ROW_SPACING;
+    spawnRow();
+  }
+
+  // Floating score/pickup popups
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const t = floatingTexts[i];
+    t.life -= dt;
+    t.y -= 40 * dt;
+    if (t.life <= 0) floatingTexts.splice(i, 1);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------
+function drawRoundedRectPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+function drawCar(centerX, centerY, w, h, color, isPlayer) {
+  const x = centerX - w / 2;
+  const y = centerY - h / 2;
+  ctx.save();
+
+  // soft shadow for depth
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.beginPath();
+  ctx.ellipse(centerX, y + h + 4, w * 0.42, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // wheels
+  ctx.fillStyle = "#1a1a1a";
+  const wheelW = w * 0.16, wheelH = h * 0.22;
+  ctx.fillRect(x - wheelW * 0.35, y + h * 0.14, wheelW, wheelH);
+  ctx.fillRect(x + w - wheelW * 0.65, y + h * 0.14, wheelW, wheelH);
+  ctx.fillRect(x - wheelW * 0.35, y + h * 0.64, wheelW, wheelH);
+  ctx.fillRect(x + w - wheelW * 0.65, y + h * 0.64, wheelW, wheelH);
+
+  // body
+  ctx.fillStyle = color;
+  drawRoundedRectPath(x, y, w, h, w * 0.22);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,0,0,0.35)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // windshield + rear window
+  ctx.fillStyle = "rgba(180,225,255,0.85)";
+  drawRoundedRectPath(x + w * 0.16, y + h * 0.12, w * 0.68, h * 0.24, w * 0.12);
+  ctx.fill();
+  drawRoundedRectPath(x + w * 0.16, y + h * 0.62, w * 0.68, h * 0.22, w * 0.12);
+  ctx.fill();
+
+  // lights: warm headlights for the player, red taillights for oncoming traffic
+  ctx.fillStyle = isPlayer ? "#fff59d" : "#ff8a80";
+  ctx.fillRect(x + w * 0.1, y + h * 0.02, w * 0.18, h * 0.05);
+  ctx.fillRect(x + w * 0.72, y + h * 0.02, w * 0.18, h * 0.05);
+
+  ctx.restore();
+}
+
+function drawCollectible(item) {
+  ctx.save();
+  const pulse = 1 + 0.08 * Math.sin(elapsedTime * 8 + item.x); // phase varies by x so pickups don't pulse in unison
+  const r = item.radius * pulse;
+
+  let glow, fill, mark;
+  if (item.type === "coin") {
+    glow = "rgba(255,202,40,0.5)"; fill = "#ffd96b"; mark = "#a97c10";
+  } else if (item.type === "shield") {
+    glow = "rgba(41,182,246,0.55)"; fill = "#29b6f6"; mark = "#0b3550";
+  } else {
+    glow = "rgba(206,147,216,0.55)"; fill = "#ce93d8"; mark = "#4a1a54"; // slow-motion
+  }
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(item.x, item.y, r * 1.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(item.x, item.y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,0,0,0.25)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.strokeStyle = mark;
+  ctx.fillStyle = mark;
+  ctx.lineWidth = Math.max(1.5, r * 0.22);
+
+  if (item.type === "coin") {
+    ctx.beginPath();
+    ctx.moveTo(item.x - r * 0.4, item.y);
+    ctx.lineTo(item.x + r * 0.4, item.y);
+    ctx.moveTo(item.x, item.y - r * 0.4);
+    ctx.lineTo(item.x, item.y + r * 0.4);
+    ctx.stroke();
+  } else if (item.type === "shield") {
+    ctx.beginPath();
+    ctx.moveTo(item.x, item.y - r * 0.5);
+    ctx.lineTo(item.x + r * 0.42, item.y - r * 0.2);
+    ctx.lineTo(item.x + r * 0.42, item.y + r * 0.15);
+    ctx.quadraticCurveTo(item.x + r * 0.42, item.y + r * 0.55, item.x, item.y + r * 0.6);
+    ctx.quadraticCurveTo(item.x - r * 0.42, item.y + r * 0.55, item.x - r * 0.42, item.y + r * 0.15);
+    ctx.lineTo(item.x - r * 0.42, item.y - r * 0.2);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.arc(item.x, item.y, r * 0.42, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(item.x, item.y);
+    ctx.lineTo(item.x, item.y - r * 0.32);
+    ctx.moveTo(item.x, item.y);
+    ctx.lineTo(item.x + r * 0.22, item.y + r * 0.05);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function render() {
+  ctx.clearRect(0, 0, displayWidth, displayHeight);
+
+  // grass shoulder -- matches the --grass CSS token
+  ctx.fillStyle = "#2b6b34";
+  ctx.fillRect(0, 0, displayWidth, displayHeight);
+
+  // road surface -- matches the --asphalt CSS token
+  ctx.fillStyle = "#363c46";
+  ctx.fillRect(roadLeft, 0, roadWidth, displayHeight);
+
+  // solid road edges
+  ctx.strokeStyle = "#f4f4f4";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(roadLeft, 0);
+  ctx.lineTo(roadLeft, displayHeight);
+  ctx.moveTo(roadLeft + roadWidth, 0);
+  ctx.lineTo(roadLeft + roadWidth, displayHeight);
+  ctx.stroke();
+
+  // scrolling curb ticks just outside the road -- tied to the player's own distance
+  // (not the traffic speed), so they keep selling full speed even during slow-motion
+  ctx.setLineDash([18, 20]);
+  ctx.lineDashOffset = -distancePx;
+  ctx.strokeStyle = "rgba(255,202,40,0.85)"; // matches the --amber-signal CSS token
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(roadLeft - 10, 0);
+  ctx.lineTo(roadLeft - 10, displayHeight);
+  ctx.moveTo(roadLeft + roadWidth + 10, 0);
+  ctx.lineTo(roadLeft + roadWidth + 10, displayHeight);
+  ctx.stroke();
+
+  // scrolling dashed lane dividers
+  ctx.setLineDash([26, 22]);
+  ctx.lineDashOffset = -distancePx;
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 5;
+  for (let i = 1; i < LANE_COUNT; i++) {
+    const x = roadLeft + laneWidth * i;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, displayHeight);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // obstacles, then collectibles, then the player on top
+  for (const ob of obstacles) {
+    drawCar(ob.x, ob.y, ob.width, ob.height, ob.color, false);
+  }
+  for (const item of collectibles) {
+    drawCollectible(item);
+  }
+
+  ctx.save();
+  if (invulnerableTimer > 0) {
+    // brief flicker feedback during the post-shield grace period
+    ctx.globalAlpha = 0.5 + 0.5 * Math.sin(elapsedTime * 30);
+  }
+  drawCar(playerX, playerY + playerHeight / 2, playerWidth, playerHeight, "#29b6f6", true);
+  ctx.restore();
+
+  if (hasShield) {
+    ctx.save();
+    const pulse = 0.55 + 0.25 * Math.sin(elapsedTime * 7);
+    ctx.strokeStyle = "rgba(41,182,246," + pulse.toFixed(2) + ")";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(playerX, playerY + playerHeight / 2, Math.max(playerWidth, playerHeight) * 0.62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // floating score/pickup popups
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const t of floatingTexts) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, t.life / FLOATING_TEXT_LIFETIME);
+    ctx.fillStyle = "#ffd96b";
+    ctx.font = "700 " + Math.round(laneWidth * 0.15) + 'px Cairo, Tahoma, sans-serif';
+    ctx.fillText(t.text, t.x, t.y);
+    ctx.restore();
+  }
+
+  // full-screen violet wash while rival cars are slowed
+  if (slowMoTimer > 0) {
+    ctx.save();
+    ctx.fillStyle = "rgba(206,147,216,0.10)";
+    ctx.fillRect(0, 0, displayWidth, displayHeight);
+    ctx.restore();
+  }
+
+  updateHud(Math.floor(distancePx * DISTANCE_SCALE));
+}
+
+function updateHud(distanceMeters) {
+  hud.distance.textContent = distanceMeters + " م";
+  hud.speed.textContent = "×" + (currentSpeed / INITIAL_SPEED).toFixed(1);
+  hud.best.textContent = bestDistanceMeters + " م";
+
+  shieldBadge.classList.toggle("hidden", !hasShield);
+  if (slowMoTimer > 0) {
+    slowmoBadge.classList.remove("hidden");
+    slowmoBadge.textContent = "تبطيء " + slowMoTimer.toFixed(1) + "ث";
+  } else {
+    slowmoBadge.classList.add("hidden");
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Main loop
+// ---------------------------------------------------------------------------
+function gameLoop(timestamp) {
+  if (gameState !== "playing") {
+    rafId = null;
+    return;
+  }
+  if (lastTimestamp === null) {
+    lastTimestamp = timestamp;
+  }
+  let dt = (timestamp - lastTimestamp) / 1000;
+  lastTimestamp = timestamp;
+  dt = Math.min(dt, MAX_FRAME_DT); // clamp so a stalled/backgrounded tab can't skip past an obstacle
+
+  update(dt);
+
+  if (gameState !== "playing") {
+    // update() ended the round (collision) -- draw the final frame and stop, no next frame scheduled
+    render();
+    return;
+  }
+
+  render();
+  rafId = requestAnimationFrame(gameLoop);
+}
+
+// ---------------------------------------------------------------------------
+// Input
+// ---------------------------------------------------------------------------
+function setTargetLane(newIndex) {
+  if (gameState !== "playing") return;
+  playerLaneIndex = Math.max(0, Math.min(LANE_COUNT - 1, newIndex));
+  playerTargetX = laneCenterX(playerLaneIndex); // clamped lane center keeps the car on the road
+}
+function moveLeft() { setTargetLane(playerLaneIndex - 1); }
+function moveRight() { setTargetLane(playerLaneIndex + 1); }
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { moveLeft(); }
+  else if (e.key === "ArrowRight") { moveRight(); }
+});
+
+leftBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); moveLeft(); });
+rightBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); moveRight(); });
+
+// Pointer Events unify mouse and touch dragging, so swiping behaves the same on a
+// mouse-driven desktop and a touchscreen phone.
+let dragStartX = null;
+canvas.addEventListener("pointerdown", (e) => {
+  if (gameState !== "playing") return;
+  dragStartX = e.clientX;
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (dragStartX === null || gameState !== "playing") return;
+  const dx = e.clientX - dragStartX;
+  if (dx > SWIPE_THRESHOLD) { moveRight(); dragStartX = e.clientX; }
+  else if (dx < -SWIPE_THRESHOLD) { moveLeft(); dragStartX = e.clientX; }
+});
+canvas.addEventListener("pointerup", () => { dragStartX = null; });
+canvas.addEventListener("pointercancel", () => { dragStartX = null; });
+
+modeSingleBtn.addEventListener("click", () => setMode("single"));
+modeTwoBtn.addEventListener("click", () => setMode("two"));
+
+startBtn.addEventListener("click", startGame);
+nextTurnBtn.addEventListener("click", beginRound); // currentTurn is already advanced to 2 by this point
+restartBtn.addEventListener("click", restartSameSetup);
+
+backToMenuBtn.addEventListener("click", () => showOnlyOverlay(startOverlay));
+showLeaderboardBtn.addEventListener("click", () => {
+  renderLeaderboardList();
+  showOnlyOverlay(leaderboardOverlay);
+});
+closeLeaderboardBtn.addEventListener("click", () => showOnlyOverlay(startOverlay));
+
+[player1NameInput, player2NameInput].forEach((input) => {
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") startBtn.click(); });
+});
+saveNameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") saveScoreBtn.click(); });
+
+window.addEventListener("resize", computeRoadGeometry);
+window.addEventListener("orientationchange", computeRoadGeometry);
+
+// Pause the loop while the tab is hidden (instead of relying on the dt clamp alone),
+// so nothing runs in the background, and resume cleanly with a fresh timestamp.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (gameState === "playing" && !isPaused) {
+      stopLoop();
+      isPaused = true;
+    }
+  } else if (isPaused) {
+    isPaused = false;
+    lastTimestamp = null;
+    rafId = requestAnimationFrame(gameLoop);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+leaderboard = loadLeaderboard();
+leaderboard.sort((a, b) => b.meters - a.meters); // defensive: guarantee sorted order even if stored data wasn't
+computeRoadGeometry();
+resetState();
+showOnlyOverlay(startOverlay);
+render();
+</script>
+</body>
+</html>
