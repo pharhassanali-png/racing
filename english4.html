@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنكليزي رابع ابتدائي</title>
+<meta name="claude:search" content="Arabic-language learning site for Iraqi fourth-grade pupils studying English. Eight colourful units with lesson summaries, flashcards with spoken words, simple grammar rules, short reading, games and scored tests, plus a searchable English-Arabic dictionary. A playground picture opens the page; tap its parts to hear the words. A short daily lesson teaches five new words and brings back earlier ones for review.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10241a);--ink:light-dark(#15281d,#eef7ef);--soft:light-dark(#f1f5ea,#1b3526);--line:light-dark(#d5dfcb,#335541);--mut:light-dark(#4b5f52,#b4c9ba);--ok:#0b7a3b;--no:#c62828;--c:#0b7a3b;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+.en{font-family:Andika,"Comic Sans MS",Verdana,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,52px);line-height:1.15;font-weight:800}h2{font-size:clamp(25px,4vw,34px);line-height:1.25;font-weight:800}h3{font-size:20px;font-weight:700;line-height:1.4}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:var(--on);border-radius:14px;padding:8px 22px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 35%)}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn[disabled]{opacity:.45}
+.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+nav{background:#075c2b;color:#fff}nav .w{display:flex;align-items:center;gap:6px;min-height:58px}
+nav a{color:#fff;text-decoration:none;padding:9px 12px;font-weight:700;border-radius:10px}nav a:first-child{font-size:19px;padding-inline-start:0}nav a:hover{text-decoration:underline}nav .s{margin-inline-start:auto;display:flex;gap:6px;align-items:center;font-weight:700}
+.star{width:22px;height:22px;fill:#ffc61a;vertical-align:-4px}.star.off{fill:rgb(128 128 128/.38)}
+/* home */
+.hero{background:#8fd4f2;color:#0b2b3b;text-align:center;padding-top:28px;overflow:hidden}
+.hero p{font-size:19px;margin-top:6px}.hero .w{position:relative;z-index:1}.hero svg{display:block;width:100%;height:auto;margin-top:-34px}
+.hero g[role=button]{cursor:pointer}.hero g[role=button]:hover .tag{fill:#c2257f}.tag{fill:#075c2b}.hero text{font:700 23px Andika,Verdana,sans-serif;fill:#fff;text-anchor:middle}
+.sec{padding-block:clamp(30px,5vw,56px)}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.u{background:var(--c);color:var(--on);border-radius:22px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;min-height:215px;position:relative;overflow:hidden;transition:transform .15s}
+.u:hover{transform:translateY(-4px)}.u b{font:700 64px/1 Andika,Verdana,sans-serif}.u i{font-style:normal;font-size:44px;line-height:1;position:absolute;inset-inline-end:14px;top:18px}.u i svg{width:62px;height:62px}
+.u h3{margin-top:auto}.u .en{font-size:17px;text-align:right}.u .st{margin-top:8px;background:rgb(0 0 0/.24);border-radius:20px;padding:3px 10px;align-self:flex-start}.u .star.off{fill:rgb(255 255 255/.45)}
+@media(max-width:900px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.u{padding:13px}.u b{font-size:50px}.u i{font-size:34px}.u i svg{width:46px;height:46px}}
+.how{background:#ffc61a;color:#2b1f00}.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px}.how li b{display:block;font-size:21px}
+/* unit */
+.uh{background:var(--c);color:var(--on);padding-block:24px 20px}.uh .w{display:flex;align-items:center;gap:20px}.uh .n{font:700 clamp(76px,14vw,128px)/.95 Andika,Verdana,sans-serif}.uh .en{font-size:21px;display:block;text-align:right}.uh .star{width:28px;height:28px}.uh .star.off{fill:rgb(0 0 0/.25)}
+.tabs{border-bottom:2px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:3}.tabs .w{display:flex;overflow-x:auto;gap:2px}.tabs a{flex:1 0 auto;text-align:center;padding:12px 14px;font-weight:700;text-decoration:none;color:var(--mut);border-bottom:5px solid transparent;margin-bottom:-2px}.tabs a[aria-current]{color:var(--ink);border-color:var(--c)}
+main .body{padding-block:28px 60px;min-height:50vh}
+.less{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.less li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.less b.k{width:50px;height:50px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font:700 22px Andika,sans-serif}.less div>.en:first-child{font-size:19px;font-weight:700;display:block;text-align:right}.less small{color:var(--mut);font-size:14px}
+@media(max-width:760px){.less{grid-template-columns:minmax(0,1fr)}}
+.fc{max-width:560px;margin:18px auto 0;text-align:center}.card{width:100%;min-height:330px;border-radius:28px;background:var(--c);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}.pic{font-size:112px;line-height:1.15}.pic svg{width:150px;height:150px;display:block}.card .en{font-size:38px;font-weight:700;line-height:1.3}.card .ar{font-size:28px;font-weight:700}.card .hint{font-size:16px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;align-items:center}.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;background:var(--c)}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}.wl button{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center}.wl button:hover{outline:3px solid var(--c)}.wl .pic{font-size:44px}.wl .pic svg{width:56px;height:56px;margin:auto}.wl .en{display:block;font-weight:700;font-size:19px}
+.rule{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px}.rule .f{background:var(--c);color:var(--on);border-radius:14px;padding:10px 16px;font-size:20px;font-weight:700;text-align:center;margin-top:12px}.say{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;width:100%;text-align:left;direction:ltr;padding:9px 6px;border-radius:12px;align-items:center}.say:hover{background:var(--soft)}.say .en{font-size:20px;line-height:1.4}.say .ar{direction:rtl;text-align:left;color:var(--mut);font-size:16px;display:block}.sp{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center}.sp svg{width:22px;fill:var(--on)}
+@media(max-width:760px){.rule{grid-template-columns:minmax(0,1fr)}}
+.read{max-width:760px;margin:16px auto 0}
+.gs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.gs button{padding:8px 18px;border-radius:14px;background:var(--soft);font-weight:700}.gs button[aria-pressed=true]{background:var(--c);color:var(--on)}
+.box{max-width:760px;margin:auto;text-align:center}.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:16px}.mt button,.op button{border-radius:16px;background:var(--soft);border:3px solid transparent;padding:8px 12px;font-size:20px;font-weight:700;min-height:62px}.mt .sel{border-color:var(--c)}.mt .done,.op .ok{background:var(--ok);color:#fff}.op .bad,.mt .bad{background:var(--no);color:#fff}.mt .done{opacity:.6}
+.op{display:grid;gap:12px;margin-top:18px}.op.two{grid-template-columns:1fr 1fr}.op button .pic{font-size:52px}.op .pic svg{width:70px;height:70px;margin:auto}
+.q{font-size:clamp(22px,4vw,30px);line-height:1.5;font-weight:700;margin-top:18px}.fb{min-height:58px;margin-top:16px;font-size:18px}.fb b{font-size:22px}
+.slot{min-height:76px;border-bottom:4px solid var(--c);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px;margin-top:14px;direction:ltr}.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;direction:ltr}.chips button,.slot button{background:var(--c);color:var(--on);border-radius:12px;padding:6px 16px;font:700 21px Andika,Verdana,sans-serif}.chips button[disabled]{opacity:.2}
+.big{font-size:80px;line-height:1.1;font-weight:800}
+#q{width:100%;max-width:520px;padding:12px 18px;font-size:18px;border:3px solid var(--c);border-radius:16px;background:var(--bg);margin-top:14px}
+.dl{columns:3 270px;column-gap:44px;margin-top:20px}.dl button{display:flex;justify-content:space-between;gap:12px;width:100%;border-bottom:1px solid var(--line);padding:8px 4px;break-inside:avoid;text-align:start}.dl .en{font-weight:700}.dl button:hover{background:var(--soft)}
+footer{background:#075c2b;color:#fff;padding-block:26px;font-size:15px}footer .btn{background:none;box-shadow:none;padding:0;text-decoration:underline;font-weight:500}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:440px;background:#15281d;color:#fff;border-radius:14px;padding:12px 18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.8 7.3 1-5.3 5.2 1.3 7.4L12 18.3l-6.5 3.6 1.3-7.4L1.500 9.300l7.300-1z"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm13.500 3a4 4 0 0 0-2-3.500v7a4 4 0 0 0 2-3.500zm-2-8v2.200a6 6 0 0 1 0 11.600V20a8 8 0 0 0 0-16z"/></symbol>
+<symbol id="swing" viewBox="0 0 100 100"><g fill="none" stroke="#5d6b86" stroke-width="5" stroke-linecap="round"><path d="M18 14L6 94M18 14l14 80M82 14L68 94M82 14l12 80"/><path stroke="#e23b2e" stroke-width="7" d="M16 14h68"/><path stroke="#33404f" stroke-width="2.500" d="M40 16v54M62 16v54"/></g><path fill="#e23b2e" d="M35 68h32v7H35z"/></symbol>
+<symbol id="ladder" viewBox="0 0 100 100"><path fill="none" stroke="#5d6b86" stroke-width="6" stroke-linecap="round" d="M32 6v88M68 6v88"/><path stroke="#e23b2e" stroke-width="7" d="M32 20h36M32 37h36M32 54h36M32 71h36M32 87h36"/></symbol>
+<symbol id="slide" viewBox="0 0 100 100"><path fill="none" stroke="#5d6b86" stroke-width="4.500" stroke-linecap="round" d="M14 94L26 12M36 94L30 12M24 28h8M21 44h12M19 60h15M17 76h18"/><path fill="#e23b2e" d="M27 16h16c10 30 20 58 53 66v13C60 92 40 66 27 28z"/><path fill="#ffc61a" d="M31 20h9c10 30 22 58 56 66v5C62 86 42 58 31 27z"/></symbol>
+<symbol id="round" viewBox="0 0 100 100"><ellipse cx="50" cy="76" rx="46" ry="17" fill="#8d1f17"/><ellipse cx="50" cy="70" rx="46" ry="17" fill="#ffc61a"/><path fill="#e23b2e" d="M50 70L4 70A46 17 0 0 1 30 54.800zM50 70L66 54A46 17 0 0 1 96 70zM50 70L78 83.500A46 17 0 0 1 32 85.600z"/><g fill="none" stroke="#5d6b86" stroke-width="4"><path d="M50 70V30M50 34H14v36M50 34h36v36M50 34L30 46v36M50 34l20 12v36"/></g><circle cx="50" cy="30" r="6" fill="#e23b2e"/></symbol>
+<symbol id="bars" viewBox="0 0 100 100"><path fill="none" stroke="#2f3b52" stroke-width="4.500" stroke-linecap="round" d="M8 34v60M30 34v60M52 34v60M74 34v60M8 34h66M8 54h66M8 74h66M26 16v18M48 16l0 18M92 16v60M8 34l18-18h66L74 34M74 54l18-18M74 74l18-18M74 94l18-18"/></symbol>
+<symbol id="tunnel" viewBox="0 0 100 100"><path fill="#ffc61a" d="M26 34h58a14 27 0 0 1 0 56H26z"/><path fill="#e23b2e" d="M38 34h13a12 28 0 0 1 0 56H38a12 28 0 0 0 0-56zM64 34h13a13 28 0 0 1 0 56H64a12 28 0 0 0 0-56z"/><ellipse cx="26" cy="62" rx="20" ry="29" fill="#b5281d"/><ellipse cx="26" cy="63" rx="14" ry="22" fill="#33151a"/></symbol>
+</defs></svg>
+<nav><div class="w"><a href="#home">إنكليزي رابع</a><a href="#home-units">الوحدات</a><a href="#words">القاموس</a><span class="s"><svg class="star"><use href="#star"/></svg><span id="tot" dir="ltr">0</span></span></div></nav>
+<main id="m"></main>
+<footer><div class="w"><p>موقع تعليمي مساعد لمنهج <span class="en">English for Iraq – 4th Primary</span>. الشرح والتمارين مكتوبة لهذا الموقع، وأرقام الصفحات تدلّك على الدرس في كتابك المدرسي.</p><button class="btn" id="reset">مسح نجومي والبدء من جديد</button></div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ===== المحتوى: كل كلمة "english|عربي|صورة" ، وكل سؤال [السؤال، الصحيح، خطأ، خطأ، الشرح] ===== */
+const U=[
+{n:1,en:"School life",ar:"الحياة المدرسية",c:"#0b7a3b",on:"#fff",pic:"#slide",
+L:[["New friends",6,"نتعرف على يوسف ونادية وكريم ولينا، ونتعلم كيف نعرّف بأنفسنا: الاسم والعمر والهواية."],["Our playground",8,"أسماء ألعاب الساحة وكلمات الحركة: up, down, through, along, around."],["Playground rules",10,"قوانين اللعب الآمن باستخدام Do و Don't."],["What's in my school bag?",12,"نصف محتويات الحقيبة بـ There is و There are."],["What's the difference?",14,"نقارن بين شيئين بإضافة er للصفة."],["Packing my school bag",16,"ترتيب الدروس First, Then, After that, Finally والسؤال عن صاحب الشيء Whose."],["Check my understanding",18,"مراجعة كلمات وقواعد الوحدة وأغنية الساحة."],["P for Project",20,"مشروع: نصنع ملصقاً لقوانين مدرستنا."]],
+W:`swing|أرجوحة|#swing
+ladder|سلّم|#ladder
+slide|زحليقة|#slide
+roundabout|دوّارة|#round
+bars|قضبان التسلق|#bars
+tunnel|نفق|#tunnel
+playground|ساحة اللعب|🏞️
+climb|يتسلق|🧗
+run|يركض|🏃
+walk|يمشي|🚶
+big|كبير|🐘
+small|صغير|🐜
+tall|طويل القامة|🦒
+long|طويل|🐍
+old|كبير السن، قديم|👴
+young|صغير السن|👶
+ruler|مسطرة|📏
+sweets|حلويات|🍬
+scarf|وشاح|🧣
+uniform|زي موحّد|👔`,
+R:[["كلمات الاتجاه والحركة","تخبرنا كيف نتحرك: up إلى الأعلى، down إلى الأسفل، through من خلال، along على طول، around حول.","I'm + verb-ing + up / down / through …",["I'm climbing up the ladder.|أنا أصعد السلّم.","She's going down the slide.|هي تنزل من الزحليقة.","He's crawling through the tunnel.|هو يزحف من خلال النفق."]],
+["افعل ولا تفعل","نبدأ بالفعل مباشرة للطلب، ونضع Do not أو مختصرها Don't للنهي.","Don't + verb",["Hold on with both hands.|تمسّك بكلتا يديك.","Don't push your friend.|لا تدفع صديقك.","Don't drop litter.|لا ترمِ القمامة."]],
+["There is و There are","There is لشيء واحد، و There are لأكثر من شيء.","There is a … / There are some …",["There is a ruler in my bag.|توجد مسطرة في حقيبتي.","There are some books in my bag.|توجد بعض الكتب في حقيبتي."]],
+["المقارنة بين اثنين","نضيف er إلى آخر الصفة ثم than. انتبه: big تصبح bigger بحرفي g.","adjective + er + than",["I'm taller than my brother.|أنا أطول من أخي.","A car is smaller than a bus.|السيارة أصغر من الباص."]],
+["لمن هذا؟","Whose تسأل عن المالك، ونجيب بإضافة ‎'s إلى الاسم.","Whose … is this? It's Lina's.",["Whose pencil is this? It's Ali's.|لمن هذا القلم؟ إنه لعلي.","Whose shoes are these? They're Sara's.|لمن هذا الحذاء؟ إنه لسارة."]]],
+T:["My school bag",["Hello! I'm Zaid. I'm nine.|مرحباً! أنا زيد. عمري تسع سنوات.","I have a big blue bag.|عندي حقيبة زرقاء كبيرة.","There is a ruler and there are some pencils in it.|فيها مسطرة وبعض أقلام الرصاص.","My sister's bag is smaller than my bag.|حقيبة أختي أصغر من حقيبتي.","First, we have English. Then, we go to the playground!|أولاً عندنا الإنكليزي، ثم نذهب إلى الساحة!"]],
+Q:[["I'm climbing ___ the ladder.","up","through","around","نصعد السلّم إلى الأعلى، إذن up."],["He's crawling ___ the tunnel.","through","up","along","through تعني من خلال، والنفق نمر من خلاله."],["We are spinning ___ on the roundabout.","around","down","up","الدوّارة تدور، و around تعني حول."],["___ push!","Don't","Isn't","Aren't","للنهي نستخدم Don't."],["There ___ some books in my bag.","are","is","am","books جمع، فنستخدم are."],["There ___ a sandwich in my bag.","is","are","am","sandwich واحدة، فنستخدم is."],["An elephant is ___ than a cat.","bigger","big","smaller","للمقارنة نضيف er: bigger."],["A baby is ___ than a man.","younger","older","young","الطفل أصغر سناً: younger."],["___ bag is this? It's Lina's.","Whose","Who","Where","Whose تعني لمن."],["___, it's Maths. Then, it's English.","First","Finally","After that","أول شيء نبدأ به: First."]],
+O:["I'm going down the slide.","There is a ruler in my bag.","I'm taller than my brother.","Don't stand on the swing."],
+D:`after|بعد
+around|حول
+along|على طول
+balance|يتوازن
+best|الأفضل
+both|كلاهما
+bottle|زجاجة
+clever|ماهر، ذكي
+crawl|يزحف
+down|إلى الأسفل
+drop litter|يرمي القمامة
+fast|سريع
+favourite|المفضّل
+grade|مرحلة، صف
+great|رائع
+help|يساعد
+hide|يختبئ
+hold|يمسك
+knees|ركبتان
+last|الأخير
+live with|يعيش مع
+lots of|الكثير من
+push|يدفع
+rubbish|قمامة
+rule|قاعدة، قانون
+short|قصير
+spin|يدور بسرعة
+stand|يقف
+start|يبدأ
+through|من خلال
+timetable|جدول مواعيد
+together|سوية، معاً
+tomorrow|غداً
+trainers|حذاء الرياضة
+up|إلى الأعلى
+whose|لمن`},
+{n:2,en:"Our world",ar:"عالمنا",c:"#c2257f",on:"#fff",pic:"🌍",
+L:[["Around the world",22,"أسماء الدول والسؤال Where are you from?، والأسماء تبدأ بحرف كبير."],["I'm from Iraq.",24,"نتحدث عن بلدنا: العاصمة واللغة والطقس."],["Are they the same?",26,"نقارن بين العراق وإنكلترا، ونتعلم المئات حتى الألف."],["A school day",28,"نصف يومنا المدرسي وعطلتنا مع الأوقات."],["More time",30,"نقرأ الساعة الكاملة والنصف، ونطلب المساعدة."],["Geography – my country",32,"الجبال والصحراء والأنهار والقرى والمدن."],["Check my understanding",34,"مراجعة الأسئلة والأرقام ولعبة العجلة."],["The lion and the mouse",36,"قصة الأسد والفأر: الصغير يستطيع أن يساعد الكبير."]],
+W:`Iraq|العراق|🇮🇶
+England|إنكلترا|🇬🇧
+China|الصين|🇨🇳
+Brazil|البرازيل|🇧🇷
+Russia|روسيا|🇷🇺
+America|أمريكا|🇺🇸
+world|العالم|🌍
+mountain|جبل|⛰️
+desert|صحراء|🏜️
+river|نهر|🏞️
+village|قرية|🏘️
+city|مدينة|🏙️
+field|حقل|🌾
+date palm|نخلة|🌴
+hot|حار|☀️
+wet|رطب، ممطر|🌧️
+snow|ثلج|❄️
+map|خارطة|🗺️
+Maths|الرياضيات|🧮
+homework|واجب منزلي|📝`,
+R:[["من أين أنت؟","نسأل بـ Where are you from? ونجيب I'm from ثم اسم البلد. أسماء البلدان والناس تبدأ بحرف كبير.","I'm from + country",["Where are you from? I'm from Iraq.|من أين أنت؟ أنا من العراق.","I live in Baghdad.|أعيش في بغداد."]],
+["الأسئلة عن البلد","What تعني ما. نسأل بها عن العاصمة واللغة والطقس.","What's the capital of …?",["What's the capital of Iraq? It's Baghdad.|ما عاصمة العراق؟ إنها بغداد.","What language do you speak? I speak Arabic.|أي لغة تتكلم؟ أتكلم العربية.","What's the weather like? It's hot and dry.|كيف الطقس؟ حار وجاف."]],
+["الساعة","للساعة الكاملة نقول o'clock. وللنصف نقرأ الرقمين: 3:30 هي three thirty.","It's 3 o'clock. / It's 3:30.",["What's the time? It's 8 o'clock.|كم الساعة؟ إنها الثامنة.","I go to school at 7:30.|أذهب إلى المدرسة في السابعة والنصف."]],
+["المئات","نقول الرقم ثم hundred من دون s. وعشر مئات هي one thousand.","two + hundred = 200",["There are 900 children in my school.|يوجد 900 طفل في مدرستي.","one hundred, five hundred, one thousand|مئة، خمسمئة، ألف"]]],
+T:["The lion and the mouse",["A lion catches a little mouse.|يمسك أسد بفأر صغير.","\"Please, let me go! I can help you one day.\"|«أرجوك اتركني! قد أساعدك يوماً ما.»","The lion laughs, but he lets the mouse go.|يضحك الأسد، لكنه يترك الفأر.","The next day, the lion is in a net.|في اليوم التالي يقع الأسد في شبكة.","The mouse cuts the net with his teeth.|يقطع الفأر الشبكة بأسنانه.","Now the lion is free. They are good friends!|الآن الأسد حر. صارا صديقين جيدين!"]],
+Q:[["Where are you ___? I'm from Iraq.","from","in","at","السؤال عن البلد ينتهي بـ from."],["The capital of Iraq is ___.","Baghdad","London","Basra","عاصمة العراق بغداد."],["The capital of England is ___.","London","Baghdad","Erbil","عاصمة إنكلترا لندن."],["The weather in Iraq in the summer is ___.","hot and dry","cold and wet","snowy","صيف العراق حار وجاف."],["What's the time? (8:00)","It's 8 o'clock.","It's 8:30.","It's 8 hundred.","الساعة الكاملة: o'clock."],["500 =","five hundred","five thousand","fifty","خمسمئة: five hundred."],["10 × 100 =","one thousand","ten hundred","one hundred","نقول one thousand أي ألف."],["Camels live in the ___.","desert","river","city","الجمال تعيش في الصحراء."],["Can you help me? Yes, I'll ___.","try","go","am","I'll try تعني سأحاول."],["Which is correct?","I live in Iraq.","I live in iraq.","i live in Iraq.","اسم البلد و I يُكتبان بحرف كبير."]],
+O:["What's the capital of Iraq?","I go to school on foot.","Iraq has high mountains.","What language do you speak?"],
+D:`capital|عاصمة
+chewing|يمضغ
+children|أطفال
+country|بلد
+delicious|لذيذ
+dry|جاف
+easy|سهل
+Euphrates|الفرات
+Tigris|دجلة
+famous|مشهور
+file|ملف
+flag|علم
+geography|الجغرافيا
+grow|يزرع، ينمو
+hundred|مئة
+thousand|ألف
+information|معلومات
+language|لغة
+mild|معتدل
+minute|دقيقة
+on foot|سيراً على الأقدام
+picnic|نزهة وأكل في الهواء الطلق
+population|عدد السكان
+quieter|أكثر هدوءاً
+remember|يتذكر
+roar|يزأر
+shopping|تسوّق
+simple|بسيط
+size|حجم
+try|يحاول
+weather|طقس
+wind|ريح`},
+{n:3,en:"Special days",ar:"أيام مميزة",c:"#f08a24",on:"#2b1400",pic:"🎈",
+L:[["School Open Day",38,"اليوم المفتوح في المدرسة، وأشهر السنة."],["Class 4's stall",40,"أسماء المشروبات وكيف نطلبها بأدب."],["Class 3's stall",42,"أسماء الأطعمة والسؤال عن السعر بالدينار."],["Getting ready",44,"ملابس السباق ولمن هذه الملابس."],["What's wrong?",46,"نصف الصورة ونكتشف الأخطاء، ونقرأ رسالة لينا."],["Numbers in order",48,"الأعداد الترتيبية: الأول والثاني والثالث والرابع."],["Check my understanding",50,"مراجعة الأشهر والطلب والأعداد الترتيبية."],["P for Project",52,"مشروع: نصمم دعوة لليوم المفتوح."]],
+W:`tea|شاي|🫖
+coffee|قهوة|☕
+milk|حليب|🥛
+water|ماء|💧
+orange juice|عصير برتقال|🍊
+mango juice|عصير مانجو|🥭
+cakes|كعكات|🧁
+cookies|بسكويت|🍪
+watermelon|رقّي|🍉
+sandwich|سندويچ|🥪
+pizza|بيتزا|🍕
+T-shirt|تي شيرت|👕
+trainers|حذاء الرياضة|👟
+trousers|بنطلون|👖
+race|سباق|🏁
+egg|بيضة|🥚
+spoon|ملعقة|🥄
+balloon|بالون|🎈
+invitation|دعوة|💌
+rosette|شارة فوز|🏵️`,
+R:[["الطلب بأدب","البائع يسأل Can I help you? ونحن نطلب Can I have … please?","Can I have a …, please?",["Can I help you?|هل يمكنني مساعدتك؟","Can I have a cola, please?|هل يمكنني أخذ كولا من فضلك؟","I want a cup of tea.|أريد كوب شاي."]],
+["كم السعر؟","How much is لشيء واحد، و How much are للجمع. و each تعني لكل واحدة.","How much are the …? They're … each.",["How much are the cakes? They're 250 IQD each.|بكم الكعكات؟ 250 ديناراً للواحدة."]],
+["الفعل مع he و she","نضيف s إلى الفعل مع شخص واحد. وفي السؤال نستخدم does ويرجع الفعل من دون s.","She buys … / What does she buy?",["Who buys a cake? Nadia buys a cake.|من يشتري كعكة؟ نادية تشتري كعكة.","What does Tariq buy? He buys pizza.|ماذا يشتري طارق؟ يشتري بيتزا."]],
+["الأعداد الترتيبية","نستخدمها للترتيب: first 1st، second 2nd، third 3rd، fourth 4th.","1st, 2nd, 3rd, 4th",["Tariq was first in the race.|كان طارق الأول في السباق.","January is the first month.|كانون الثاني هو الشهر الأول."]]],
+T:["At the drinks stall",["Can I help you?|هل يمكنني مساعدتك؟","Yes. How much is the orange juice?|نعم. بكم عصير البرتقال؟","It's 500 IQD.|إنه بـ 500 دينار.","Can I have two, please?|هل يمكنني أخذ اثنين من فضلك؟","Here you are. That's 1,000 IQD.|تفضل. المجموع 1000 دينار.","Thank you! The race is at 2:30. Good luck!|شكراً! السباق في الثانية والنصف. حظاً سعيداً!"]],
+Q:[["January, February, ___","March","May","April","بعد شباط يأتي آذار: March."],["Can I ___ a cola, please?","have","has","help","بعد Can يأتي الفعل من دون إضافة."],["How much ___ the cakes?","are","is","do","cakes جمع: are."],["What ___ Nadia buy?","does","do","is","مع شخص واحد نستخدم does."],["Tariq ___ pizza.","buys","buy","buying","مع he نضيف s: buys."],["April is the ___ month of the year.","fourth","first","third","نيسان هو الشهر الرابع."],["2nd =","second","third","first","2nd تُقرأ second."],["We wear ___ on our feet.","trainers","a T-shirt","a hat","trainers حذاء الرياضة، و feet أقدام."],["The trainers are ___ big.","too","two","to","too big تعني كبير أكثر من اللازم."],["Which one can you drink?","milk","pizza","cookies","الحليب شراب."]],
+O:["Can I have a cola, please?","How much are the cakes?","Lina was first in the race.","What does Tariq buy?"],
+D:`January|كانون الثاني
+February|شباط
+March|آذار
+April|نيسان
+May|أيار
+June|حزيران
+July|تموز
+August|آب
+September|أيلول
+October|تشرين الأول
+November|تشرين الثاني
+December|كانون الأول
+buy|يشتري
+sell|يبيع
+careful|حذر
+drop|يُسقط، يقع
+everyone|كل واحد، الجميع
+exciting|مثير، ممتع
+front|أمام
+hopping race|سباق القفز
+jam|مربى
+lemonade|ليمونادة
+little|صغير
+loudly|بصوت عالٍ
+month|شهر
+need|يحتاج
+open day|يوم مفتوح
+order|ترتيب
+poster|ملصق
+prize|جائزة
+put on|يلبس
+quickly|بسرعة
+shouting|يصيح
+skipping|القفز بالحبل
+stall|كشك
+sunny|مشمس
+team|فريق
+wear|يرتدي`},
+{n:4,en:"Revision",ar:"مراجعة الوحدات 1 إلى 3",c:"#6b46a8",on:"#fff",pic:"🎲",rev:3,
+L:[["Lesson 1",54,"مراجعة الحركة في الساحة و There is / There are والجدول الأسبوعي."],["Lesson 2",55,"نصحح الحروف الكبيرة في نص عن العراق."],["Lesson 3",56,"من يشتري؟ ماذا يشتري؟ ومن كان الأول؟"],["Lesson 4",57,"لعبة الأفعى والسلّم لمراجعة الكلمات."]],
+D:`full stop|نقطة
+subject|موضوع، مادة دراسية
+temperature|درجة الحرارة`},
+{n:5,en:"Going places",ar:"رحلات وأماكن",c:"#8dc63f",on:"#16220a",pic:"🚂",
+L:[["Places to visit",58,"أماكن للزيارة، ونقرأ عن المتحف العراقي في بغداد."],["The class vote",60,"نقرأ مخطط التصويت ونخطط للرحلة بـ going to."],["On the train",62,"ماذا يفعلون الآن؟ وقوانين الرحلة."],["At the waterfall",64,"جدول الرحلة ومتجر الشلال وحساب النقود."],["Mountains in Iraq",66,"جبال زاكروس ونهرا دجلة والفرات."],["Higher and highest",68,"المقارنة بين ثلاثة أو أكثر بإضافة est."],["Check my understanding",70,"مراجعة going to والمقارنة وأغنية الرحلة."],["Rami and the school trip",72,"قصة رامي ومفاجأته في المتحف."]],
+W:`museum|متحف|🏛️
+lake|بحيرة|🛶
+waterfall|شلال|💦
+seaside|شاطئ البحر|🏖️
+bridge|جسر|🌉
+building|مبنى|🏢
+clouds|غيوم|☁️
+train|قطار|🚂
+bus|باص|🚌
+backpack|حقيبة ظهر|🎒
+boots|جزمة|🥾
+honey|عسل|🍯
+notebook|دفتر|📓
+crayons|أقلام تلوين|🖍️
+hat|قبعة|👒
+mug|كوب كبير|🍵
+present|هدية|🎁
+sunglasses|نظارة شمسية|🕶️
+strawberry|فراولة|🍓
+sleep|ينام|😴`,
+R:[["خطط المستقبل going to","نتحدث عمّا ننوي فعله: am أو is أو are ثم going to ثم الفعل من دون إضافة.","am / is / are + going to + verb",["We're going to see a waterfall.|سنرى شلالاً.","I'm going to buy a hat.|سأشتري قبعة."]],
+["ما يحدث الآن","نضع am أو is أو are ثم الفعل مع ing.","is + verb-ing",["Tariq is sleeping.|طارق نائم الآن.","They are drawing a picture.|هم يرسمون صورة."]],
+["الأعلى والأطول والأكبر","عند المقارنة بين ثلاثة أو أكثر نضع the قبل الصفة و est في آخرها.","high → higher → the highest",["The Euphrates is the longest river in Iraq.|الفرات أطول نهر في العراق.","Baghdad is the biggest city in Iraq.|بغداد أكبر مدينة في العراق."]],
+["كم العدد؟","How many تسأل عن العدد، ويأتي بعدها اسم جمع.","How many + plural noun",["How many pupils want to see the museum? Ten.|كم تلميذاً يريد رؤية المتحف؟ عشرة."]]],
+T:["Our trip to the lake",["Tomorrow, we're going to go on a school trip.|غداً سنذهب في رحلة مدرسية.","We're going to see a beautiful lake.|سنرى بحيرة جميلة.","I'm going to take my backpack, a hat and some water.|سآخذ حقيبة ظهري وقبعة وبعض الماء.","First, we're going to have a picnic.|أولاً سنتناول الطعام في الهواء الطلق.","Then, we're going to draw the mountains.|ثم سنرسم الجبال.","It's going to be the best day!|سيكون أفضل يوم!"]],
+Q:[["We're ___ to see a waterfall.","going","go","went","التركيب: going to ثم الفعل."],["Tariq is ___.","sleeping","sleeps","sleep","بعد is لما يحدث الآن نضيف ing."],["This is the ___ mountain in Iraq.","highest","higher","high","بعد the نستخدم est."],["The Tigris is ___ than the Euphrates.","shorter","shortest","longest","مقارنة بين اثنين مع than: er."],["How ___ pupils want to see the cave?","many","much","old","للأعداد نستخدم How many."],["You can see very old things in a ___.","museum","lake","bus","المتحف فيه أشياء قديمة."],["Do not talk ___ on the train.","loudly","loud","quiet","loudly تصف كيف نتكلم: بصوت عالٍ."],["An elephant, a monkey and a cat: the elephant is the ___.","biggest","bigger","smallest","ثلاثة حيوانات: the biggest."],["I'm going to ___ a hat.","buy","buys","buying","بعد going to الفعل من دون إضافة."],["Bees make ___.","honey","milk","pens","النحل يصنع العسل."]],
+O:["We're going to see a waterfall.","Tariq is sleeping on the train.","The Euphrates is the longest river.","I'm going to buy a hat."],
+D:`African|أفريقي
+amazing|مذهل
+arrive|يصل
+leave|يغادر
+beautiful|جميل
+better|أفضل
+cave|كهف
+candy floss|غزل البنات
+chart|مخطط بياني
+cry|يبكي
+drive|يقود، يسوق
+forget|ينسى
+interesting|ممتع، مشوّق
+Nile|النيل
+north|شمال
+quiet|هادئ
+mountain range|سلسلة جبلية
+sand|رمل
+surprise|مفاجأة
+trip|رحلة، سفرة
+vanilla|فانيلا
+visit|يزور
+vote|يصوّت
+vowel|حرف علّة`},
+{n:6,en:"Free time",ar:"وقت الفراغ",c:"#d22b2b",on:"#fff",pic:"🍿",
+L:[["Wh- questions",74,"كلمات السؤال: من، ماذا، متى، أين، لماذا، كيف."],["Yesterday",76,"أيام الأسبوع، وأمس واليوم وغداً، وبداية الماضي."],["Question monster game",78,"لعبة تكوين جمل مضحكة من أسئلة Wh."],["At the cinema",80,"رسالة يوسف عن الفيلم وأسئلة عنها."],["Where did you go?",82,"نسأل ونجيب عن الماضي باستخدام did."],["There was … / There were …",84,"لعبة الذاكرة: ماذا كان في الصورة؟"],["Check my understanding",86,"الماضي أم الحاضر؟ ومراجعة الظروف."],["P for Project",88,"مشروع: نصنع آلة الأسئلة من الورق."]],
+W:`cinema|سينما|🎬
+popcorn|فشار|🍿
+ice cream|مثلجات|🍦
+robot|رجل آلي|🤖
+funny|مضحك|😂
+hungry|جائع|😋
+arrow|سهم|➡️
+scissors|مقص|✂️
+socks|جوارب|🧦
+stones|أحجار|🪨
+smile|يبتسم|😊
+paint|يلوّن، يرسم|🎨
+wake up|يستيقظ|⏰
+zoo|حديقة الحيوان|🦁
+monkey|قرد|🐒
+elephant|فيل|🐘
+kitchen|مطبخ|🍳
+slowly|ببطء|🐢
+quickly|بسرعة|🐇
+quietly|بهدوء|🤫`,
+R:[["كلمات السؤال","Who للشخص، What للشيء، When للوقت، Where للمكان، Why للسبب ونجيب بـ Because، و How للطريقة.","Who? What? When? Where? Why? How?",["Where is the library? It's next to the school.|أين المكتبة؟ إنها بجانب المدرسة.","Why are you eating? Because I'm hungry.|لماذا تأكل؟ لأنني جائع."]],
+["الماضي","نضيف ed إلى أفعال كثيرة. وبعض الأفعال تتغير: go→went، see→saw، have→had، eat→ate، do→did، is→was.","play → played   go → went",["Yesterday, I played with my friends.|لعبت أمس مع أصدقائي.","I went to the zoo and saw elephants.|ذهبت إلى حديقة الحيوان ورأيت فيلة."]],
+["السؤال في الماضي","نستخدم did ويرجع الفعل إلى أصله. لا نقول did went.","Wh- + did you + verb?",["Where did you go? I went to the cinema.|إلى أين ذهبت؟ ذهبت إلى السينما.","What did you see? I saw a film.|ماذا رأيت؟ رأيت فيلماً."]],
+["There was و There were","was لشيء واحد في الماضي، و were للجمع.","There was a … / There were …",["There was a book.|كان هناك كتاب.","There were some cookies.|كانت هناك بعض قطع البسكويت."]],
+["كيف حدث الفعل؟","نضيف ly إلى الصفة لنصف الفعل: slow→slowly، quick→quickly، careful→carefully.","adjective + ly",["He runs quickly.|هو يركض بسرعة.","Walk quietly, please.|امشِ بهدوء من فضلك."]]],
+T:["A day at the zoo",["Yesterday, I went to the zoo with my dad.|ذهبت أمس إلى حديقة الحيوان مع أبي.","There was a big elephant and there were six monkeys.|كان هناك فيل كبير وستة قرود.","A monkey quickly ate my banana!|أكل قرد موزتي بسرعة!","We laughed because it was very funny.|ضحكنا لأنه كان مضحكاً جداً.","Then, I had an ice cream.|ثم تناولت مثلجات.","It was a great day!|كان يوماً رائعاً!"]],
+Q:[["___ is your teacher? Mr Ali.","Who","Where","When","الجواب شخص: Who."],["___ do you wake up? At 7 o'clock.","When","Who","Why","الجواب وقت: When."],["___ are you wearing a hat? Because it's cold.","Why","Where","What","الجواب يبدأ بـ Because: Why."],["Yesterday, I ___ to school.","went","go","goed","ماضي go هو went، ولا نقول goed."],["Where did you ___?","go","went","going","بعد did يرجع الفعل إلى أصله."],["I ___ a funny film yesterday.","saw","see","seed","ماضي see هو saw."],["There ___ some oranges.","were","was","is","oranges جمع: were."],["Turtles walk ___.","slowly","quickly","loudly","السلحفاة بطيئة: slowly."],["Today is Monday. Yesterday was ___.","Sunday","Tuesday","Friday","قبل الاثنين يأتي الأحد."],["Which sentence is in the past?","We played football.","We play football.","We are playing football.","ed في آخر الفعل تدل على الماضي."]],
+O:["Where did you go yesterday?","I went to the cinema.","There were some cookies.","Yesterday I played with my friends."],
+D:`Sunday|الأحد
+Monday|الاثنين
+Tuesday|الثلاثاء
+Wednesday|الأربعاء
+Thursday|الخميس
+Friday|الجمعة
+Saturday|السبت
+corner|زاوية
+fell|سقط
+fun|مرح
+how|كيف
+meal|وجبة أكل
+parents|الوالدان
+person|شخص
+question mark|علامة استفهام
+regular|منتظم
+something|شيء ما
+thirst|عطش
+today|اليوم
+travel|يسافر
+turn|دور
+what|ما، ماذا
+when|متى
+where|أين
+who|مَن
+why|لماذا
+because|لأن
+yesterday|أمس`},
+{n:7,en:"Taking part",ar:"المشاركة والتحدي",c:"#ffc61a",on:"#2b1f00",pic:"🏆",
+L:[["The school challenge",90,"دعوة إلى تحدي المدارس: من ومتى وأين وكيف."],["You need a ruler.",92,"ماذا نحتاج لكل تحدٍ؟"],["What do they need?",94,"الفرق بين عنده has ويحتاج needs، وكيف نستعير."],["must / mustn't",96,"ما يجب وما لا يجب أن نفعله."],["At the challenge",98,"نملأ استمارة ونفهم تعليمات المعلم."],["Maths and Art",100,"الأشكال: مربع ومستطيل ومثلث."],["Check my understanding",102,"مراجعة need و must وأغنية كأس التحدي."],["The big bike race",104,"قصة سباق الدراجات: كريم ويوسف يفوزان معاً."]],
+W:`cup|كأس|🏆
+badge|شارة|📛
+square|مربع|🟩
+triangle|مثلث|🔺
+rectangle|مستطيل|▬
+pencil|قلم رصاص|✏️
+rubber|ممحاة|🧽
+dictionary|قاموس|📕
+bucket|دلو|🪣
+broom|مكنسة|🧹
+ball|كرة|⚽
+bike|دراجة|🚲
+helmet|خوذة|⛑️
+bin|سلة المهملات|🗑️
+letter|رسالة|✉️
+eggs|بيض|🥚
+seeds|بذور|🌱
+tower|برج|🗼
+teeth|أسنان|🦷
+friends|أصدقاء|🧑‍🤝‍🧑`,
+R:[["الحاجة need","need تعني أحتاج. ومع he أو she نقول needs.","I / You need … — He / She needs …",["What do I need for Maths? You need a ruler.|ماذا أحتاج للرياضيات؟ تحتاج مسطرة.","She needs some crayons.|هي تحتاج أقلام تلوين."]],
+["هل عندك؟","نسأل Have you got عن شيء. a للمفرد و any للجمع. ونستعير بـ Can I borrow yours?","Have you got a … / any …?",["Have you got a ruler? Yes, I have.|هل عندك مسطرة؟ نعم، عندي.","No, I haven't. Can I borrow yours?|لا، ليس عندي. هل أستعير التي لك؟"]],
+["must و mustn't","must تعني يجب، و mustn't تعني يجب ألّا. بعدهما الفعل من دون إضافة.","must / mustn't + verb",["I must do my homework.|يجب أن أؤدي واجبي.","You mustn't talk in a test.|يجب ألّا تتكلم في الامتحان."]]],
+T:["Can I borrow yours?",["Today is our Art challenge.|اليوم تحدي الرسم.","Have you got any crayons, Huda?|هل عندكِ أقلام تلوين يا هدى؟","No, I haven't. I need some crayons.|لا، ليس عندي. أحتاج بعض الأقلام.","You can borrow my crayons. Here you are.|يمكنكِ استعارة أقلامي. تفضلي.","Thank you! Remember, we mustn't talk now.|شكراً! تذكّري، يجب ألّا نتكلم الآن.","We must draw a square and a triangle.|يجب أن نرسم مربعاً ومثلثاً."]],
+Q:[["You ___ clean your teeth every day.","must","mustn't","need","تنظيف الأسنان واجب: must."],["You ___ push your friends.","mustn't","must","need","الدفع خطأ: mustn't."],["She ___ a pencil.","needs","need","needing","مع she نضيف s."],["Have you got ___ crayons?","any","a","an","crayons جمع في سؤال: any."],["Have you got ___ ruler?","a","any","some","ruler مفرد: a."],["Can I ___ your ruler, please?","borrow","borrows","need","borrow تعني أستعير."],["It has 3 sides. It's a ___.","triangle","square","rectangle","المثلث له ثلاثة أضلاع."],["All its 4 sides are the same. It's a ___.","square","triangle","circle","المربع أضلاعه الأربعة متساوية."],["I'm going to draw a picture. I need ___.","crayons","trainers","eggs","للرسم نحتاج أقلام تلوين."],["must not =","mustn't","don't","isn't","المختصر: mustn't."]],
+O:["You need a ruler and a pencil.","I must do my homework.","You mustn't talk in a test.","Can I borrow your pencil?"],
+D:`borrow|يستعير
+challenge|تحدٍّ
+dear|عزيز
+exercises|تمارين
+fallen|ساقط
+form|استمارة
+flour|طحين
+holiday|عطلة
+hurry|يسرع
+metre|متر
+must|يجب
+mustn't|يجب ألّا
+score|نتيجة
+shape|شكل
+test|اختبار
+well done|أحسنت`},
+{n:8,en:"Revision",ar:"المراجعة النهائية",c:"#0d8078",on:"#fff",pic:"🎓",rev:7,
+L:[["Lesson 1",106,"نص عن زيارة بغداد وأسئلة، ومقارنة أنهار وأبراج ومدن."],["Lesson 2",107,"تكوين أسئلة Wh وجمل في الماضي."],["Lesson 3",108,"ماذا نحتاج لكل تحدٍ؟ وتصحيح الإملاء."],["Lesson 4",109,"لعبة الأفعى والسلّم مع أصوات الحروف."]],
+D:`million|مليون`}];
+const spl=s=>(s||"").split("\n").filter(Boolean).map(l=>l.split("|"));
+U.forEach(u=>{u.W=spl(u.W);u.D=spl(u.D)});
+U.forEach(u=>{if(u.rev){const p=U.filter(x=>x.n<=u.rev&&!x.rev);u.W=p.flatMap(x=>x.W.slice(0,u.rev>3?4:7));u.R=p.flatMap(x=>x.R);u.Q=p.flatMap(x=>x.Q);u.O=p.flatMap(x=>x.O)}});
+const DICT=[...new Map(U.filter(u=>!u.rev).flatMap(u=>[...u.W,...u.D]).concat(U.filter(u=>u.rev).flatMap(u=>u.D)).map(w=>[w[0].toLowerCase(),w])).values()].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));
+
+/* ===== أدوات ===== */
+const m=document.getElementById("m"),$=s=>m.querySelector(s),$$=s=>[...m.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pic=p=>`<span class="pic" aria-hidden="true">${p[0]==="#"?`<svg><use href="${p}"/></svg>`:p}</span>`;
+const en=s=>`<span class="en" lang="en">${esc(s)}</span>`;
+// يعزل الكلمات الإنكليزية داخل الجملة العربية
+const mix=s=>s.split(/([A-Za-z](?:[A-Za-z0-9'’ ,\/→]*[A-Za-z0-9])?(?: ?…)?\??)/).map((x,i)=>i%2?en(x):esc(x)).join("");
+const SPK='<span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spk"/></svg></span>';
+const say=l=>{const[a,b]=l.split("|");return`<button class="say" data-say="${esc(a)}">${SPK}<span>${en(a)}<span class="ar">${mix(b)}</span></span></button>`};
+let P={};try{P=JSON.parse(localStorage.getItem("eng4"))||{}}catch(e){}
+const stars=n=>["w","g","t"].filter(k=>P[n+k]).length;
+const total=()=>{document.getElementById("tot").textContent=U.reduce((s,u)=>s+stars(u.n),0)+" / 24"};
+const save=()=>{try{localStorage.setItem("eng4",JSON.stringify(P))}catch(e){}};const day=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const win=(n,k)=>{const f=!P[n+k];P[n+k]=1;save();total();const h=$("#ust");if(h)h.innerHTML=st(n);if(f)toast("أحسنت! ربحت نجمة جديدة")};
+const st=n=>[1,2,3].map(i=>`<svg class="star ${i<=stars(n)?"":"off"}"><use href="#star"/></svg>`).join("");
+const T=document.getElementById("toast");let tt;const toast=s=>{T.textContent=s;T.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>T.classList.remove("on"),2600)};
+const SY=window.speechSynthesis;if(SY)SY.getVoices();
+const speak=s=>{if(!SY||!window.SpeechSynthesisUtterance)return toast("القراءة الصوتية غير متوفرة في هذا المتصفح. جرّب Chrome أو Safari.");
+ SY.cancel();const x=new SpeechSynthesisUtterance(s.replace(/IQD/g,"dinars").replace(/_+/g," "));x.lang="en-GB";x.rate=.8;const v=SY.getVoices(),b=v.find(y=>/en.GB/i.test(y.lang))||v.find(y=>/^en/i.test(y.lang));if(b)x.voice=b;
+ x.onerror=e=>{if(!/cancel|interrupt/.test(e.error))toast("لم يعمل الصوت. تأكد من وجود صوت إنكليزي في جهازك.")};SY.speak(x)};
+const snap=window.claude?.hot?.data;let test=null,les=null,query="";
+
+/* ===== الصفحة الرئيسية ===== */
+const item=(id,w,x,y,s)=>`<g role="button" tabindex="0" data-say="${w}" aria-label="${w}"><ellipse cx="${x+s/2}" cy="${y+s*.94}" rx="${s*.5}" ry="${s*.06}" fill="#2f7a2b"/><use href="#${id}" x="${x}" y="${y}" width="${s}" height="${s}"/><rect class="tag" x="${x+s/2-w.length*7-14}" y="${y+s+4}" width="${w.length*14+28}" height="36" rx="10"/><text x="${x+s/2}" y="${y+s+30}">${w}</text></g>`;
+const scene=nar=>`<svg viewBox="0 0 ${nar?600:1200} ${nar?620:430}" aria-label="ساحة ألعاب">
+<circle cx="${nar?520:1080}" cy="70" r="42" fill="#ffd23f"/><g fill="#fff"><path d="M60 90a24 24 0 0 1 24-24 34 34 0 0 1 62 6 20 20 0 0 1 4 40H78a22 22 0 0 1-18-22z"/><path d="M${nar?330:830} 60a18 18 0 0 1 18-18 26 26 0 0 1 48 4 16 16 0 0 1 2 32h-54a18 18 0 0 1-14-18z"/></g>
+<path fill="#a9d98a" d="M0 190Q150 90 330 170T700 150T1200 170V700H0z"/><path fill="#78bf5b" d="M0 230Q300 160 620 215T1200 205V700H0z"/><path fill="#4fa23f" d="M0 ${nar?350:330}Q340 ${nar?310:290} 640 ${nar?345:325}T1200 320V700H0z"/>
+${nar?item("swing","swing",20,130,170)+item("slide","slide",215,130,170)+item("bars","bars",415,140,155)+item("ladder","ladder",25,395,160)+item("round","roundabout",215,390,170)+item("tunnel","tunnel",415,395,160)
+:item("swing","swing",30,150,205)+item("ladder","ladder",240,185,160)+item("slide","slide",410,140,215)+item("bars","bars",640,185,165)+item("round","roundabout",815,190,185)+item("tunnel","tunnel",1010,205,165)}</svg>`;
+const mq=matchMedia("(max-width:640px)");
+const home=()=>{const nx=U.find(u=>stars(u.n)<3)||U[0];m.innerHTML=`<header class="hero"><div class="w"><h1>تعلّم إنكليزي الرابع الابتدائي</h1><p>اضغط على أي لعبة في الساحة لتسمع اسمها</p><a class="btn" href="#today" style="margin-top:14px;font-size:21px;padding:10px 30px;--c:#c2257f;--on:#fff">${P.d===day()?"أنهيت درس اليوم ✓":"ابدأ درس اليوم"}</a></div><div id="sc">${scene(mq.matches)}</div></header>
+<section class="sec" id="home-units"><div class="w"><div class="row" style="justify-content:space-between;margin:0"><h2>اختر وحدتك</h2><a class="btn" href="#u${nx.n}">${total2()?"أكمل من الوحدة":"ابدأ من الوحدة"} ${nx.n}</a></div>
+<div class="units">${U.map(u=>`<a class="u" href="#u${u.n}" style="--c:${u.c};--on:${u.on}"><b>${u.n}</b><i aria-hidden="true">${u.pic[0]==="#"?`<svg><use href="${u.pic}"/></svg>`:u.pic}</i><h3>${u.ar}</h3>${en(u.en)}<span class="st" aria-label="${stars(u.n)} من 3 نجوم">${st(u.n)}</span></a>`).join("")}</div></div></section>
+<section class="how sec"><div class="w"><h2 style="margin-bottom:14px">ثلاث نجوم في كل وحدة</h2><ol><li><b>نجمة الكلمات</b>تصفّح كل البطاقات واسمع نطقها.</li><li><b>نجمة الألعاب</b>أكمل لعبة واحدة على الأقل.</li><li><b>نجمة الاختبار</b>أجب عن 7 أسئلة صحيحة من 10.</li></ol></div></section>
+<section class="sec"><div class="w"><h2>كيف نذاكر مع الطفل؟</h2><ol class="less">${[["عشر دقائق كل يوم","جلسة قصيرة يومية أنفع من ساعة طويلة في آخر الأسبوع. ابدأ بزر «درس اليوم»."],["اسمع ثم كرّر","يسمع الطفل الكلمة ويقولها بصوت عالٍ مرتين قبل أن ينتقل إلى التالية."],["الصورة قبل الترجمة","اسأله عن معنى الصورة بالإنكليزية أولاً، والعربية للمساعدة فقط."],["كلمات من البيت","ليسمِّ ثلاثة أشياء حوله بالإنكليزية: ruler, milk, egg."],["الخطأ جزء من التعلم","الكلمة التي يخطئ فيها تعود إليه في اليوم التالي تلقائياً."],["الكتاب ثم الموقع","يقرأ الدرس في الكتاب مع المعلم، ثم يتدرب هنا على نفس الوحدة."]].map((x,i)=>`<li><b class="k">${i+1}</b><div><h3>${x[0]}</h3>${mix(x[1])}</div></li>`).join("")}</ol></div></section>`};
+const total2=()=>U.some(u=>stars(u.n));
+mq.addEventListener("change",()=>{const s=$("#sc");if(s)s.innerHTML=scene(mq.matches)});
+
+/* ===== الوحدة ===== */
+const TB=[["lessons","الدروس"],["words","الكلمات"],["rules","القواعد"],["read","القراءة"],["play","الألعاب"],["test","الاختبار"]];
+const unit=(u,t)=>{m.innerHTML=`<header class="uh"><div class="w"><span class="n">${u.n}</span><div><h1>${u.ar}</h1>${en(u.en)}<div id="ust">${st(u.n)}</div></div></div></header><div class="tabs"><div class="w">${TB.filter(x=>x[0]!=="read"||u.T).map(x=>`<a href="#u${u.n}${x[0]==="lessons"?"":"-"+x[0]}" ${x[0]===t?'aria-current="page"':""}>${x[1]}</a>`).join("")}</div></div><div class="w body" id="b"></div>`;$("[aria-current]").parentNode.scrollLeft=$("[aria-current]").offsetLeft-120;V[t]($("#b"),u)};
+const V={
+lessons(b,u){b.innerHTML=`<h2>ماذا سنتعلم؟</h2><ol class="less">${u.L.map((l,i)=>`<li><b class="k">${i+1}</b><div>${en(l[0])}${mix(l[2])}<br><small>كتاب الطالب، صفحة ${l[1]}</small></div></li>`).join("")}</ol><div class="row"><a class="btn" href="#u${u.n}-words">ابدأ بالكلمات</a></div>`},
+words(b,u){let i=0,open=false;const seen=new Set;b.innerHTML=`<div class="fc" id="fc"></div><h2 style="margin-top:44px">كل الكلمات</h2><div class="wl">${u.W.map(w=>`<button data-say="${esc(w[0])}">${pic(w[2])}${en(w[0])}<span>${w[1]}</span></button>`).join("")}</div>`;
+ const f=$("#fc"),dr=()=>{const w=u.W[i];f.innerHTML=`<button class="card" id="cd">${pic(w[2])}${en(w[0])}${open?`<span class="ar">${w[1]}</span>`:'<span class="hint">اضغط لترى المعنى</span>'}</button><div class="bar"><i style="width:${(i+1)/u.W.length*100}%"></i></div><div class="row"><button class="btn ghost" id="pv" ${i?"":"disabled"}>السابق</button><button class="btn" data-say="${esc(w[0])}"><svg width="24" height="24" fill="currentColor"><use href="#spk"/></svg>اسمع</button><button class="btn" id="nx">${i<u.W.length-1?"التالي":"أنهيت"}</button></div><p style="margin-top:12px">${i+1} من ${u.W.length}</p>`;
+ const go=d=>{i+=d;open=false;dr();$("#"+(d>0?"nx":i?"pv":"nx")).focus({preventScroll:true})};
+ $("#cd").onclick=()=>{open=!open;speak(w[0]);dr();$("#cd").focus({preventScroll:true})};$("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>{seen.add(i);if(i<u.W.length-1)go(1);else{win(u.n,"w");i=0;open=false;dr()}}};dr()},
+rules(b,u){b.innerHTML=`<h2>القواعد بشكل بسيط</h2>${u.R.map(r=>`<section class="rule"><div><h3>${mix(r[0])}</h3><p>${mix(r[1])}</p><p class="f en" lang="en">${esc(r[2])}</p></div><div>${r[3].map(say).join("")}</div></section>`).join("")}<div class="row"><a class="btn" href="#u${u.n}-test">اختبر نفسك</a></div>`},
+read(b,u){b.innerHTML=`<div class="read"><h2 class="en" lang="en" style="text-align:center">${esc(u.T[0])}</h2><p style="text-align:center">اضغط على الجملة لتسمعها، ثم أعدها بصوتك.</p><div style="margin-top:14px">${u.T[1].map(say).join("")}</div><div class="row"><button class="btn" id="all">اسمع النص كاملاً</button><button class="btn ghost" id="tr">أخفِ الترجمة</button></div></div>`;
+ $("#all").onclick=()=>speak(u.T[1].map(x=>x.split("|")[0]).join(" "));$("#tr").onclick=e=>{const h=e.target.dataset.h=e.target.dataset.h?"":"1";$$(".say .ar").forEach(x=>x.style.display=h?"none":"");e.target.textContent=h?"أظهر الترجمة":"أخفِ الترجمة"}},
+play(b,u){const G=[["match","وصّل الكلمة بمعناها"],["listen","اسمع واختر الصورة"],["order","رتّب الجملة"],["spell","اكتب الكلمة"]];b.innerHTML=`<div class="gs">${G.map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join("")}</div><div class="box" id="g"></div>`;
+ const run=g=>{$$("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===g));GM[g]($("#g"),u,()=>run(g))};$$("[data-g]").forEach(x=>x.onclick=()=>run(x.dataset.g));run("match")},
+test(b,u){if(!test||test.u!==u.n)test={u:u.n,qs:shuf(u.Q.map((_,i)=>i)).slice(0,10).map(i=>[i,shuf([1,2,3])]),i:0,s:0,wrong:[]};
+ const dr=()=>{if(test.i>=test.qs.length){const ok=test.s>=7;if(ok)win(u.n,"t");b.innerHTML=`<div class="box"><p class="big">${test.s} / 10</p><h2>${test.s===10?"ممتاز! كل الإجابات صحيحة":ok?"أحسنت! نجحت في الاختبار":"محاولة جيدة، راجع القواعد وأعد الاختبار"}</h2>${test.wrong.length?`<h3 style="margin-top:26px">راجع هذه الأسئلة</h3>${test.wrong.map(k=>{const q=u.Q[k];return say((/___/.test(q[0])?q[0].replace("___",q[1]):q[0]+" "+q[1])+"|"+q[4])}).join("")}`:""}<div class="row"><button class="btn" id="ag">أعد الاختبار</button>${u.n<8?`<a class="btn ghost" href="#u${u.n+1}">الوحدة التالية</a>`:""}</div></div>`;$("#ag").onclick=()=>{test=null;V.test(b,u)};return}
+ const[k,o]=test.qs[test.i],q=u.Q[k];b.innerHTML=`<div class="box"><p>السؤال ${test.i+1} من ${test.qs.length}</p><div class="bar"><i style="width:${test.i/test.qs.length*100}%"></i></div><p class="q en" lang="en">${esc(q[0].replace("___","_____"))}</p><div class="op">${o.map(x=>`<button class="en" lang="en" data-o="${x}">${esc(q[x])}</button>`).join("")}</div><div class="fb" aria-live="polite"></div><div class="row"><button class="btn" id="nq" hidden>التالي</button></div></div>`;
+ $$("[data-o]").forEach(x=>x.onclick=()=>{const ok=x.dataset.o==="1";$$("[data-o]").forEach(y=>{y.disabled=true;if(y.dataset.o==="1")y.classList.add("ok")});if(ok)test.s++;else{x.classList.add("bad");test.wrong.push(k)}test.i++;$(".fb").innerHTML=`<b>${ok?"صحيح!":"ليس صحيحاً."}</b> ${mix(q[4])}`;const n=$("#nq");n.hidden=false;n.textContent=test.i<test.qs.length?"التالي":"النتيجة";n.onclick=dr;n.focus({preventScroll:true})})};dr()}};
+const fin=(g,u,ag,t)=>{win(u.n,"g");g.innerHTML=`<p class="big" aria-hidden="true">🎉</p><h2>${t}</h2><div class="row"><button class="btn" id="ag">العب مرة أخرى</button></div>`;$("#ag").onclick=ag};
+const GM={
+match(g,u,ag){const w=shuf(u.W).slice(0,6);let a=null,d=0;const A=shuf(w),B=shuf(w),rows=A.flatMap((x,i)=>[["e",x],["a",B[i]]]);g.innerHTML=`<h2>اضغط كلمة إنكليزية ثم معناها</h2><div class="mt">${rows.map(([k,x])=>`<button data-k="${k}" data-w="${esc(x[0])}" ${k==="e"?'class="en" lang="en"':""}>${k==="e"?esc(x[0]):x[1]}</button>`).join("")}</div>`;
+ $$(".mt button").forEach(x=>x.onclick=()=>{if(x.dataset.k==="e")speak(x.dataset.w);if(!a||a.dataset.k===x.dataset.k){a?.classList.remove("sel");a=x;x.classList.add("sel");return}const p=a;a=null;p.classList.remove("sel");if(p.dataset.w===x.dataset.w){[p,x].forEach(y=>{y.classList.add("done");y.disabled=true});if(++d===6)setTimeout(()=>g.isConnected&&d===6&&fin(g,u,ag,"وصّلت كل الكلمات!"),600)}else{[p,x].forEach(y=>y.classList.add("bad"));setTimeout(()=>[p,x].forEach(y=>y.classList.remove("bad")),600)}})},
+listen(g,u,ag){const W=shuf(u.W).slice(0,6);let i=0,s=0;const dr=()=>{if(i===6)return fin(g,u,ag,`عرفت ${s} من 6 كلمات من أول مرة`);const w=W[i],o=shuf([w,...shuf(u.W.filter(x=>x[0]!==w[0]&&x[2]!==w[2])).slice(0,3)]);let first=true;g.innerHTML=`<h2>أي صورة سمعت؟</h2><div class="row"><button class="btn" data-say="${esc(w[0])}"><svg width="24" height="24" fill="currentColor"><use href="#spk"/></svg>اسمع الكلمة</button><button class="btn ghost" id="sh">أرني الكلمة</button></div><div class="op two">${o.map(x=>`<button data-w="${esc(x[0])}" aria-label="${x[1]}">${pic(x[2])}</button>`).join("")}</div><p class="fb">${i+1} من 6</p>`;
+ if(i)speak(w[0]);$("#sh").onclick=e=>{e.target.textContent=w[0];first=false};$$(".op button").forEach(x=>x.onclick=()=>{if(x.dataset.w===w[0]){if(first)s++;x.classList.add("ok");$$(".op button").forEach(y=>y.disabled=true);$(".fb").innerHTML=`<b>${en(w[0])}</b> ${w[1]}`;i++;setTimeout(()=>g.contains(x)&&dr(),1300)}else{first=false;x.classList.add("bad");x.disabled=true}})};dr()},
+order(g,u,ag){const S=shuf(u.O).slice(0,4);build(g,u,ag,S.map(s=>({a:s.split(" "),j:" ",t:"رتّب الكلمات لتكوّن جملة",s})),"رتّبت كل الجمل!")},
+spell(g,u,ag){const S=shuf(u.W.filter(w=>/^[a-z]{3,9}$/i.test(w[0]))).slice(0,5);build(g,u,ag,S.map(w=>({a:[...w[0]],j:"",t:`${pic(w[2])}<br>${w[1]}`,s:w[0]})),"كتبت كل الكلمات!")}};
+const build=(g,u,ag,L,done)=>{let i=0;const dr=()=>{if(i===L.length)return fin(g,u,ag,done);const q=L[i];let c;do c=shuf(q.a.map((t,k)=>[t,k]));while(c.map(x=>x[0]).join(q.j)===q.s);let p=[];g.innerHTML=`<p>${i+1} من ${L.length}</p><h2>${q.t}</h2><div class="slot"></div><div class="chips">${c.map((x,k)=>`<button data-c="${k}">${esc(x[0])}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row"><button class="btn ghost" id="cl">امسح</button><button class="btn" data-say="${esc(q.s)}">اسمع مساعدة</button></div>`;
+ const up=()=>{$(".slot").innerHTML=p.map((k,z)=>`<button data-z="${z}">${esc(c[k][0])}</button>`).join("");$$("[data-c]").forEach(x=>x.disabled=p.includes(+x.dataset.c));$$("[data-z]").forEach(x=>x.onclick=()=>{p.splice(+x.dataset.z,1);up()});const f=$(".fb");f.textContent="";if(p.length===c.length){if(p.map(k=>c[k][0]).join(q.j)===q.s){f.innerHTML="<b>صحيح!</b>";speak(q.s);const sl=$(".slot");$$("[data-z],#cl").forEach(x=>x.disabled=true);i++;setTimeout(()=>g.contains(sl)&&dr(),1700)}else f.innerHTML="<b>قريب!</b> اضغط على قطعة لإرجاعها وحاول ثانية."}};
+ $$("[data-c]").forEach(x=>x.onclick=()=>{p.push(+x.dataset.c);up()});$("#cl").onclick=()=>{p=[];up()}};dr()};
+
+/* ===== درس اليوم: 5 كلمات جديدة + مراجعة متباعدة. P.b[كلمة]=[المستوى، يوم المراجعة] ===== */
+const POOL=[...new Map(U.filter(u=>!u.rev).flatMap(u=>u.W).map(w=>[w[0],w])).values()];
+const plan=()=>{P.b=P.b||{};const t=day(),nw=POOL.filter(w=>!P.b[w[0]]).slice(0,5),rv=shuf(POOL.filter(w=>P.b[w[0]]&&P.b[w[0]][1]<=t)).slice(0,nw.length?5:10),k=w=>POOL.indexOf(w);
+ return{i:0,bad:[],w:[...nw,...rv].map(k),L:[...nw.map(w=>["learn",k(w)]),...shuf(nw).map(w=>["hear",k(w)]),...shuf([...nw,...rv]).map(w=>["name",k(w)])]}};
+const today=()=>{m.innerHTML=`<div class="w sec"><div class="box" id="g"></div></div>`;const g=$("#g");
+ if(!les){if(P.d===day()){g.innerHTML=`<p class="big" aria-hidden="true">🌟</p><h2>أنهيت درس اليوم</h2><p>نراك غداً. وإن أردت المزيد فخذ درساً إضافياً.</p><div class="row"><button class="btn" id="mo">درس إضافي</button><a class="btn ghost" href="#home">الرئيسية</a></div>`;$("#mo").onclick=()=>{les=plan();today()};return}les=plan()}
+ if(!les.L.length){les=null;g.innerHTML=`<p class="big" aria-hidden="true">🏆</p><h2>لا توجد كلمات للمراجعة الآن</h2><p>تعلمت كل كلمات البطاقات! عُد غداً للمراجعة.</p>`;return}
+ const dr=()=>{if(les.i>=les.L.length){const t=day();les.w.forEach(k=>{const n=POOL[k][0],b=les.bad.includes(k)?0:Math.min((P.b[n]?.[0]??0)+1,5);P.b[n]=[b,t+[1,1,2,4,8,16][b]]});if(P.d!==t){P.s=P.d===t-1?(P.s||0)+1:1;P.d=t}save();const c=les.w.length,x=les.bad;les=null;
+  g.innerHTML=`<p class="big" aria-hidden="true">🎉</p><h2>أحسنت! تدربت على ${c} كلمات</h2><p>${P.s>1?`أيام متتالية: ${P.s}. `:""}مجموع كلماتك: ${Object.keys(P.b).length} من ${POOL.length}</p>${x.length?`<h3 style="margin-top:22px">سنراجع هذه غداً</h3>${x.map(k=>say(POOL[k][0]+"|"+POOL[k][1])).join("")}`:""}<div class="row"><a class="btn" href="#home">الرئيسية</a></div>`;return}
+ const[ty,k]=les.L[les.i],w=POOL[k],hd=`<div class="bar" style="margin:0 0 20px"><i style="width:${les.i/les.L.length*100}%"></i></div>`,ls=`<button class="btn" data-say="${esc(w[0])}"><svg width="24" height="24" fill="currentColor"><use href="#spk"/></svg>اسمع</button>`;
+ if(ty==="learn"){g.innerHTML=`${hd}<h2>كلمة جديدة: اسمعها وقلها بصوتك</h2><div class="fc"><button class="card" data-say="${esc(w[0])}">${pic(w[2])}${en(w[0])}<span class="ar">${w[1]}</span></button></div><div class="row">${ls}<button class="btn" id="nx">قلتها، التالي</button></div>`;$("#nx").onclick=()=>{les.i++;dr()};if(les.i)speak(w[0]);return}
+ const h=ty==="hear",o=shuf([w,...shuf(POOL.filter(x=>x!==w&&x[2]!==w[2]&&x[1]!==w[1])).slice(0,h?3:2)]);
+ g.innerHTML=`${hd}<h2>${h?"أي صورة سمعت؟":"ما اسم هذا بالإنكليزية؟"}</h2>${h?`<div class="row">${ls}<button class="btn ghost" id="sh">أرني الكلمة</button></div>`:pic(w[2])+`<p>${w[1]}</p>`}<div class="op ${h?"two":""}">${o.map(x=>`<button data-w="${esc(x[0])}" ${h?`aria-label="${x[1]}"`:'class="en" lang="en"'}>${h?pic(x[2]):esc(x[0])}</button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+ if(h){speak(w[0]);$("#sh").onclick=e=>e.target.textContent=w[0]}
+ let miss=false;$$(".op button").forEach(x=>x.onclick=()=>{if(x.dataset.w!==w[0]){x.classList.add("bad");x.disabled=true;$(".fb").innerHTML="<b>جرّب مرة ثانية</b>";if(!miss){miss=true;if(!les.bad.includes(k))les.bad.push(k);les.L.push([ty,k])}return}
+ x.classList.add("ok");$$(".op button").forEach(y=>y.disabled=true);$(".fb").innerHTML=`<b>${en(w[0])}</b> ${w[1]}`;if(!h)speak(w[0]);les.i++;setTimeout(()=>g.contains(x)&&dr(),1300)})};dr()};
+
+/* ===== القاموس ===== */
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا");
+const dict=()=>{m.innerHTML=`<div class="w sec"><h1>القاموس</h1><p>${DICT.length} كلمة من وحدات الكتاب. اكتب بالعربي أو الإنكليزي، واضغط على الكلمة لتسمعها.</p><input id="q" type="search" placeholder="ابحث عن كلمة" aria-label="ابحث عن كلمة"><div class="dl"></div></div>`;const q=$("#q");q.value=query;const dr=()=>{query=q.value;const k=norm(q.value.trim()),r=DICT.filter(w=>norm(w[0]).includes(k)||norm(w[1]).includes(k));$(".dl").innerHTML=r.map(w=>`<button data-say="${esc(w[0])}">${en(w[0])}<span>${w[1]}</span></button>`).join("")||"<p>لم نجد هذه الكلمة. جرّب جزءاً منها.</p>"};q.oninput=dr;dr()};
+
+/* ===== التنقل ===== */
+let last="";
+const route=()=>{const h=location.hash.slice(1)||"home",r=/^u([1-8])(?:-(\w+))?$/.exec(h);if(SY)SY.cancel();const D=document.documentElement.style;
+ if(r){const u=U[r[1]-1],t=V[r[2]]&&(r[2]!=="read"||u.T)?r[2]:"lessons";D.setProperty("--c",u.c);D.setProperty("--on",u.on);const same=last===r[1],y=scrollY;unit(u,t);const top=$(".tabs").offsetTop;scrollTo({top:same?Math.min(y,top):0,behavior:"instant"});last=r[1];return}
+ last="";D.removeProperty("--c");D.removeProperty("--on");if(h==="words")dict();else if(h==="today")today();else home();const e=h==="home-units"&&document.getElementById(h);if(e)e.scrollIntoView();else scrollTo({top:0,behavior:"instant"})};
+document.addEventListener("click",e=>{const x=e.target.closest("[data-say]");if(x)speak(x.dataset.say)});
+document.addEventListener("keydown",e=>{const x=e.target.closest?.("g[data-say]");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();speak(x.dataset.say)}});
+const rs=document.getElementById("reset");let arm=0;rs.onclick=()=>{if(!arm){arm=1;rs.textContent="هل أنت متأكد؟ اضغط مرة ثانية للمسح";setTimeout(()=>{arm=0;rs.textContent="مسح نجومي والبدء من جديد"},4000);return}arm=0;rs.textContent="مسح نجومي والبدء من جديد";P={};test=les=null;try{localStorage.removeItem("eng4")}catch(e){}total();route()};
+addEventListener("hashchange",route);
+const boot=d=>{if(d){test=d.test||null;les=d.les||null;if(les)P.b=P.b||{};query=d.query||""}total();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({test,les,query}));hot?.ready?hot.ready(boot):boot(snap);
+}
+</script></body></html>
