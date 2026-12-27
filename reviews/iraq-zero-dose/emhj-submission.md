@@ -1,4 +1,4 @@
-# Zero-dose and under-vaccinated children in Iraq: a completion deficit, not an access deficit
+# Zero-dose and under-vaccinated children in Iraq: a narrative review of coverage data and sub-national evidence
 
 **Article type:** Review article
 
@@ -8,124 +8,143 @@
 
 ## Abstract
 
-**Background.** Global immunisation policy is organised around the zero-dose child — the child who never receives a first dose of diphtheria–tetanus–pertussis-containing vaccine. Regional priority lists place almost the whole burden in five neighbouring countries and exclude Iraq. Whether Iraq therefore has no problem, or a differently shaped one, has not been examined.
+**Background.** Global immunisation policy targets the zero-dose child, usually measured as a child without a first dose of diphtheria–tetanus–pertussis-containing vaccine (DTP1). Regional zero-dose priorities in the Eastern Mediterranean centre on Gavi-supported countries and do not include Iraq.
 
-**Aim.** To synthesise the Iraqi evidence on children missed by routine immunisation, to compare the three data systems that measure Iraqi coverage, and to test whether the zero-dose framing fits the Iraqi deficit.
+**Aim.** To synthesise Iraqi evidence on children missed by routine immunisation, compare the data systems that measure Iraqi coverage, and locate where children are lost.
 
-**Methods.** A corpus of 219 candidate sources was screened and 143 full texts retrieved, comprising peer-reviewed studies, policy documents, and national strategy and survey reports. Twenty-six Iraqi sources were analysed against official coverage estimates, ministry statistical reports and national household survey data. Synthesis was narrative and thematic.
+**Methods.** Narrative review. PubMed was searched to December 2026 and supplemented by semantic search, citation tracking and targeted retrieval of national and regional documents; 219 candidate records were identified and 143 full texts retrieved. Twenty Iraqi sources were synthesised alongside WHO/UNICEF estimates and the Multiple Indicator Cluster Surveys of 2011, 2018 and 2026, compared by birth cohort.
 
-**Results.** Iraq is absent from every regional zero-dose priority list, yet its completion deficit is large. Three systems disagree: international estimates put third-dose coverage at 84–93%, ministry reports at 74–84%, and the 2018 national household survey at 64%, with only 47% of children fully vaccinated nationally and 38% in rural areas. Sub-national studies report full immunisation of 41–68% and unvaccinated proportions of 2–15%. One recall intervention in 50 low-performing Baghdad centres identified 48 919 overdue doses among 17 241 children. Reported missed-opportunity prevalence ranged from 13% to 61%.
+**Results.** In the 2026 survey, 53% of children aged 12–23 months had all basic vaccines and 34% of those aged 24–35 months had completed the national schedule. In the 2011 and 2018 surveys about one in five children who received DTP1 did not receive the third dose. Children with no vaccinations were 7–8% nationally but 27–30% in Salah al-Din and Najaf. Recent WHO/UNICEF estimates (DTP1 96–97%, DTP3 84–90%) are well above survey results. Sub-national studies, mostly of clinic attenders, report full immunisation of 41–68%. A recall programme in 50 low-performing Baghdad centres vaccinated 39% of 17 241 overdue children.
 
-**Conclusion.** Iraq's deficit lies in schedule completion and in measurement, not in first contact. The national strategy already names an 11-point dropout; the evidence base and the global framing have not caught up.
+**Conclusion.** Iraq's immunisation gap is mainly one of schedule completion, with concentrated zero-dose pockets in some governorates and large disagreement between data systems.
 
-**Keywords:** immunisation coverage; dropout; Iraq; missed opportunities; data quality; child health
+**Keywords:** immunisation coverage; dropout; zero-dose children; Iraq; missed opportunities; data quality
 
 ---
 
 ## الملخّص
 
-**الخلفيّة.** تتمحور السياسة العالميّة للتمنيع حول «الطفل الصفريّ»، أي من لم يتلقَّ الجرعة الأولى من اللقاح الثلاثي. وتضع القوائم الإقليميّة للأولويّة عبء هذه الفئة كلَّه تقريباً في خمس دول مجاورة، ولا تُدرِج العراق بينها. ولم يُبحَث بعدُ هل يعني ذلك انتفاء المشكلة في العراق أم اختلاف شكلها.
+**الخلفيّة.** تستهدف السياسة العالميّة للتمنيع «الطفل صفريّ الجرعات»، ويُقاس عادةً بالطفل الذي لم يتلقَّ الجرعة الأولى من اللقاح الثلاثي. وتتركّز الأولويّات الإقليميّة لهذه الفئة في إقليم شرق المتوسط على البلدان المدعومة من التحالف العالمي للقاحات (Gavi)، ولا تشمل العراق.
 
-**الهدف.** توليف الأدلّة العراقيّة عن الأطفال الذين يفوتهم التطعيم الروتينيّ، ومقارنة نظم القياس الثلاثة التي تُقدّر التغطية في العراق، واختبار ملاءمة إطار «الطفل الصفريّ» للعجز العراقيّ.
+**الهدف.** توليف الأدلّة العراقيّة عن الأطفال الذين يفوتهم التطعيم الروتينيّ، ومقارنة نظم البيانات التي تقيس التغطية في العراق، وتحديد المرحلة التي يُفقَد فيها الأطفال.
 
-**المنهج.** فُرز مَتن من ٢١٩ مصدراً مرشَّحاً، استُرجع منها ١٤٣ نصّاً كاملاً تضمّ دراسات محكَّمة ووثائق سياسات إقليميّة وعالميّة وتقارير استراتيجيّة ومسوحاً وطنيّة. وحُلِّل ٢٦ مصدراً عراقيّاً في مقابل التقديرات الرسميّة وتقارير الوزارة الإحصائيّة وبيانات المسح العنقودي. وكانت التوليفة سرديّة وموضوعاتيّة.
+**المنهج.** مراجعة سرديّة. بُحث في PubMed حتّى كانون الأوّل ٢٠٢٦، مع بحث دلاليّ وتتبّع للمراجع واسترجاع موجَّه للوثائق الوطنيّة والإقليميّة؛ وحُدِّد ٢١٩ سجلّاً مرشَّحاً واستُرجع ١٤٣ نصّاً كاملاً. وتُولِّف عشرون مصدراً عراقيّاً إلى جانب تقديرات منظّمة الصحّة العالميّة واليونيسف ومسوح المؤشّرات المتعدّدة العنقوديّة لأعوام ٢٠١١ و٢٠١٨ و٢٠٢٦، مع المقارنة حسب سنة الميلاد.
 
-**النتائج.** العراق غائب عن كلّ قوائم الأولويّة الإقليميّة لهذه الفئة، في حين أنّ عجز إكمال الجدول لديه كبير. وتتعارض ثلاثة نظم: التقديرات الدوليّة تضع تغطية الجرعة الثالثة بين ٨٤٪ و٩٣٪، وتقارير الوزارة بين ٧٤٪ و٨٤٪، والمسح العنقودي لعام ٢٠١٨ عند ٦٤٪، مع نسبة ٤٧٪ فقط من الأطفال مُطعَّمين بالكامل وطنيّاً و٣٨٪ في الريف. وتُبلّغ الدراسات دون الوطنيّة عن تطعيم كامل بنسبة ٤١٪–٦٨٪ وعن نسب غير مُطعَّمين تتراوح بين ٢٪ و١٥٪. وكشف تدخّل استدعاء هاتفيّ في ٥٠ مركزاً بغداديّاً متدنّي الأداء عن ٤٨٬٩١٩ جرعة متأخّرة لدى ١٧٬٢٤١ طفلاً. وتراوح انتشار الفرص الضائعة بين ١٣٪ و٦١٪.
+**النتائج.** في مسح ٢٠٢٦، تلقّى ٥٣٪ من الأطفال بعمر ١٢–٢٣ شهراً كلّ اللقاحات الأساسيّة، وأكمل ٣٤٪ من الأطفال بعمر ٢٤–٣٥ شهراً الجدول الوطنيّ. وفي مسحي ٢٠١١ و٢٠١٨ لم يُكمل نحو طفل من كلّ خمسة أطفال بدأوا اللقاح الثلاثي جرعتَه الثالثة. وبلغت نسبة الأطفال الذين لم يتلقّوا أيّ لقاح ٧–٨٪ وطنيّاً، لكنّها بلغت ٢٧–٣٠٪ في صلاح الدين والنجف. وتقديرات المنظّمة واليونيسف الأحدث (الجرعة الأولى ٩٦–٩٧٪، والثالثة ٨٤–٩٠٪) أعلى بكثير من نتائج المسح. وتُبلّغ الدراسات دون الوطنيّة، ومعظمها على مراجعي المراكز الصحّيّة، عن تطعيم كامل بنسبة ٤١–٦٨٪. وطعّم برنامج استدعاء هاتفيّ في ٥٠ مركزاً متدنّي الأداء في بغداد ٣٩٪ من ١٧٬٢٤١ طفلاً متأخّراً.
 
-**الاستنتاج.** عجز العراق في إكمال الجدول وفي القياس، لا في التماسّ الأوّل. والاستراتيجيّة الوطنيّة تُسمّي أصلاً انقطاعاً بمقدار ١١ نقطة؛ أمّا قاعدة الأدلّة والتأطير العالميّ فلم يلحقا بذلك بعد.
+**الاستنتاج.** فجوة التمنيع في العراق هي أساساً فجوة في إكمال الجدول، مع بؤر مركّزة من الأطفال غير المُطعَّمين في بعض المحافظات، وتباين كبير بين نظم البيانات.
 
 ---
 
 ## Background
 
-Since Immunization Agenda 2030, global immunisation policy has been organised around the zero-dose child, operationally the child who has not received a first dose of diphtheria–tetanus–pertussis-containing vaccine (*1,2*). The construct has reoriented financing and target-setting, and carries a strong warrant: a systematic review of 33 studies found conflict associated with reduced coverage in 85% of them, with declines sometimes exceeding 20 percentage points (*4*).
+Since Immunization Agenda 2030, global immunisation policy has been organised around the zero-dose child, operationally the child who has not received a first dose of diphtheria–tetanus–pertussis-containing vaccine (*1,2*). The first dose is used as the marker because, unlike the dose given at birth, it requires a caregiver to return to a health facility weeks after delivery; zero-dose prevalence is therefore reported as 100 minus first-dose coverage and read as a measure of access (*3*).
 
-Zero-dose status is a proxy, and the choice of proxy carries consequences. The first dose of diphtheria–tetanus–pertussis-containing vaccine is preferred to the dose given at birth because the latter is largely determined by place of delivery, whereas the former requires a caregiver to return to a health facility some weeks later; zero-dose prevalence is accordingly reported as 100 minus first-dose coverage and is read as a measure of access (*6*). The term is nonetheless applied to two distinct populations: children who have missed that one index dose, and children who have received no routine vaccine at all. These do not coincide. Across 194 829 observations of children aged 12–23 months in 82 low- and middle-income countries, 14.2% had not received the pentavalent dose but only 7.5% had received no dose of any routine vaccine, so 46.5% of those counted as zero-dose had already made contact with the immunisation system (*3*). No equivalent decomposition has been published for Iraq. The indicator therefore reports a mixture of children never reached and children reached and then lost — a distinction that is immaterial where both deficits are large, and decisive where, as the sections below show for Iraq, the second is much the larger.
+The marker counts two different groups: children who missed that one dose, and children who received no routine vaccine at all. Across 194 829 children aged 12–23 months in 82 low- and middle-income countries, 14.2% had not received the pentavalent dose but only 7.5% had received no routine vaccine, so 46.5% of children counted as zero-dose had already been in contact with the immunisation system (*4*). The distinction matters for planning: a child who has never been reached needs outreach, whereas a child reached and then lost needs follow-up.
 
-For the Eastern Mediterranean Region the construct has been given a concrete geography. The Regional Office reports that about 90% of the region's zero-dose children are concentrated in five countries — Sudan, Yemen, Afghanistan, Pakistan and Somalia, at 30%, 23%, 17%, 14% and 6% of the regional burden respectively — and the regional Big Catch-Up initiative was accordingly implemented in six countries, reaching 3 483 468 children with a first pentavalent dose, or 53% of an estimated 6 596 072 (*5*). A regional roundtable on reducing zero-dose prevalence likewise named Pakistan, Afghanistan, Sudan and Yemen (*6*). **Iraq appears in none of these lists.**
+In the Eastern Mediterranean Region, zero-dose programming has a concrete geography. About 90% of the region's zero-dose children are reported in five countries — Sudan, Yemen, Afghanistan, Pakistan and Somalia, at 30%, 23%, 17%, 14% and 6% of the regional burden — and the Big Catch-Up initiative, implemented in six Gavi-supported countries (these five and Syria), reached 3 483 468 children with a first pentavalent dose, 53% of an estimated 6 596 072 (*5*). A regional roundtable named the same high-burden countries (*3*). Iraq is not among them. Its absence partly reflects the scope of these analyses, and leaves open how many Iraqi children are missed and where.
 
-Two readings are possible. Either Iraq has no substantial population of missed children, or it has one that the zero-dose construct does not detect. Iraq is an unusual case for the construct: a middle-income country with dense primary health care infrastructure, high facility delivery and near-universal birth contact, which has nonetheless sustained invasion, occupation and insurgency, territorial conflict and mass displacement, and a pandemic. No review has assembled its evidence. This review therefore asks: what do Iraqi studies show about missed children; do the systems that measure Iraqi coverage agree; and where in the immunisation cascade are children lost?
+Iraq is an unusual case: a middle-income country with dense primary health care infrastructure and high facility delivery, which has nonetheless sustained invasion, insurgency, territorial conflict, mass displacement and a pandemic, all of which are associated with reduced coverage elsewhere (*6*). No review has assembled its evidence. This review asks what Iraqi studies show about missed children, whether the systems that measure Iraqi coverage agree, and where in the immunisation schedule children are lost.
 
 ## Methods
 
-**Design.** Narrative and thematic synthesis of peer-reviewed and grey literature, reported against the Preferred Reporting Items for Systematic Reviews and Meta-Analyses 2020 items. Not prospectively registered.
+**Design.** Narrative review with thematic synthesis. The review was not prospectively registered and was self-assessed against the Scale for the Assessment of Narrative Review Articles (SANRA).
 
-**Eligibility.** Included were studies of routine childhood immunisation coverage, completeness, timeliness, dropout, missed opportunities or their determinants in Iraq, including the Kurdistan Region, in any design; together with regional and global policy documents, national strategy documents and national household survey reports bearing on Iraqi coverage. Excluded were studies confined to coronavirus disease 2019 vaccination in adults, human papillomavirus vaccination, and records without extractable Iraqi data.
+**Eligibility.** Included were studies of routine childhood immunisation coverage, completeness, timeliness, dropout, missed opportunities or their determinants in Iraq, including the Kurdistan Region, in any design; measles case series reporting vaccination status; national household survey reports; and the national strategy document. Regional and global documents were used for context. Excluded were studies confined to coronavirus disease 2019 (COVID-19) vaccination in adults, human papillomavirus vaccination, and records without extractable Iraqi data.
 
-**Sources and retrieval.** A candidate corpus of 219 records was assembled from bibliographic database searching, citation tracking and targeted retrieval of regional and national documents. Full text was obtained for 143 (82 as publisher files, 61 as publisher-served full-text pages); 38 open-access records could not be retrieved because publishers blocked automated access, and 38 were paywalled and not attempted. Iraqi coverage series were taken from the official international estimates, ministry annual statistical reports as reproduced in the national strategy, and the national Multiple Indicator Cluster Surveys of 2011 and 2018.
+**Search and retrieval.** PubMed was searched to 26 December 2026 with five overlapping strings combining Iraq with immunisation coverage, vaccine-preventable disease outbreaks, displacement, and dropout, missed opportunities or zero-dose terms. This was supplemented by a semantic search of a large index of peer-reviewed literature (Consensus), citation tracking, and targeted retrieval of national survey reports, WHO/UNICEF country estimates and regional policy documents. [AUTHOR CHECK: confirm that this describes how the 219-record candidate list was compiled, and add any other databases used, such as Google Scholar or the Iraqi Academic Scientific Journals portal.] The resulting candidate list held 219 records, of which 143 full texts were obtained. Seventy-six records could not be obtained (38 open access but not retrievable, 38 subscription-only); 23 of these concern Iraq and are listed among the limitations. Records were screened by one reviewer.
 
-**Analysis.** Twenty-six Iraqi sources were extracted for setting, design, sample, outcome definition and findings. Because studies defined "incomplete", "delayed", "defaulter" and "missed opportunity" differently, and sampled clinic attenders to describe non-attenders, no meta-analysis was performed; pooling would have produced a spuriously precise summary. The three coverage systems were instead compared directly, and a completion deficit was computed as the proportional loss between first and third doses.
+**Data sources for coverage.** National series were taken from the WHO/UNICEF estimates of national immunization coverage (WUENIC) country profile for Iraq, 2025 revision, which also lists the officially reported coverage and the survey results it uses (*7*). Survey results for 2011 and 2018 were taken from that profile; results for 2026 were taken from the published MICS 2026 statistical snapshot (*8*).
+
+**Analysis.** Twenty Iraqi sources were extracted for setting, year, design, population, outcome definition and findings (Table 2). Because studies defined "incomplete", "delayed", "defaulter" and "missed opportunity" differently and mostly sampled clinic attenders, no meta-analysis was performed. Survey and estimated coverage were compared for the same birth cohort: children aged 12–23 months in a survey were born in the preceding calendar year or two, so they were matched to the WUENIC estimate for their birth year. Penta-zero-dose prevalence was computed as 100 − DTP1, and the completion deficit as (DTP1 − DTP3) ÷ DTP1 × 100, the proportion of children who started the series and did not complete it.
 
 ## Results
 
-**Evidence base.** Figure 1 shows retrieval and selection. Twenty-six Iraqi sources were analysed: 20 primary studies across 13 governorates (Baghdad including Karkh, Rusafa and Al-Mada'in; Basrah; Thi-Qar including Nasiriyah; Babylon including Hilla; Karbala; Najaf including Kufa; Diyala; Al-Qadisiyah; Wasit including Al-Kut; Salah al-Din including Tikrit; Anbar including Ramadi; Duhok; Sulaymaniyah), two measles surveillance analyses, the national strategy, and three regional or global policy documents. Designs were overwhelmingly cross-sectional; two were interventional.
+**Evidence base.** Twenty Iraqi sources were synthesised: 16 primary studies of coverage, timeliness, determinants or interventions, three measles case series or surveillance analyses, and the national strategy (*9*). Together they cover 13 governorates. Fourteen primary studies were cross-sectional and two were interventional; sample sizes ranged from 150 to 1 039 except where programme records were used (Table 2).
 
-**Figure 1. Source retrieval and selection.**
+**Three data systems.** Iraq's officially reported coverage, which feeds the WUENIC estimate, and the WUENIC estimate itself are close to each other: for 2018 both put DTP3 at 86%, and for 2020 and 2021 both at 74% and 78% (*7*). International estimates are produced by reconciling official reports with surveys, and where sources disagree an attempt is made "to identify the most likely estimate with consideration of the possible biases in available data" (*10*).
 
-| Stage | n |
-|---|---|
-| Candidate records assembled | 219 |
-| Full text retrieved | 143 |
-| — open access, publisher blocked automated retrieval | 38 |
-| — paywalled, not attempted | 38 |
-| Iraqi sources analysed | 26 |
-| — primary studies (13 governorates) | 20 |
-| — measles surveillance analyses | 2 |
-| — national strategy document | 1 |
-| — regional or global policy documents | 3 |
+Compared by birth cohort, the 2011 and 2018 surveys and the estimates are broadly similar for first-dose and third-dose coverage (Table 1). The surveys nonetheless show a larger completion deficit, about 19–20% against 0–14% in the matched estimates, and the 2016 estimate itself (DTP1 and DTP3 both 71%) is implausible as a programme result. For recent cohorts the divergence is large: WUENIC puts DTP3 at 90% in 2024 and 84% in 2025, whereas the 2026 survey reports DTP3 coverage of 64% (*7,8*). The national strategy, citing the 2011 and 2018 surveys, reports that fully vaccinated children fell from 58% to 47% nationally and from 46% to 38% in rural areas (*9*). [AUTHOR CHECK: add the page number in the strategy for these figures.]
 
-**Three systems, three answers.** The central finding is that Iraq's coverage is not one number but three (Table 1). The divergence is largest where it matters most: for third-dose coverage in 2018 the international estimate is 86%, the ministry's own report 90%, and the national household survey 64.3%. The same survey puts fully vaccinated children at 47% nationally and 38% in rural areas, down from 58% and 46% in 2011 — a relative fall the strategy itself describes as a 20% drop (*7*).
+**Zero-dose children exist and are concentrated.** In the 2026 survey, 7% of children aged 12–23 months and 8% of those aged 24–35 months had received no vaccine at all (*8*). This is higher than WUENIC's penta-zero-dose figure for the same period (4% in 2025), although the survey measure is the stricter of the two. The national figure conceals a steep gradient: no vaccinations were reported for 27–30% of children in Salah al-Din, 27–28% in Najaf, 18–19% in Al-Qadisiyah, 10–15% in Basrah and 10% in Anbar, against 0–3% in Duhok, Sulaymaniyah and Erbil. Basic immunisation was 24% in Salah al-Din and 64% in the Kurdistan Region (*8*).
 
-**Table 1. Iraqi immunisation coverage by measurement system.**
+Sub-national studies also report unvaccinated children: 1.8% in Kufa (*11*), 2.5% in Khanaqin (*12*), 2.8% in Tikrit (*13*), 10.5% in rural Al-Mada'in (*14*) and 14.8% in Al-Kut (*15*). The low proportions in Kufa and Tikrit, in governorates where the survey finds over a quarter of children unvaccinated, are consistent with facility-based sampling missing children who never attend.
 
-| Indicator | International estimates, 2018 | Ministry statistical report, 2018–2021 | National survey, 2011 | National survey, 2018 |
-|---|---|---|---|---|
-| First dose, diphtheria–tetanus–pertussis | 95% | 89–93% | 85% | 84.5% |
-| Third dose, diphtheria–tetanus–pertussis | 86% | 74–84% | 63% | 64.3% |
-| Measles-containing vaccine, first dose | 88% | 75–82% | 75% | 65.6% |
-| Fully vaccinated at 12 and 23 months | not estimated | not reported | 58% | 47% |
-| Fully vaccinated, rural | not estimated | not reported | 46% | 38% |
-| Completion deficit, first to third dose* | 9.5% | 13.2% | 25.9% | 23.9% |
+**The larger deficit is in completion.** In both the 2011 and 2018 surveys, about one child in five who received DTP1 did not receive DTP3 (Table 1). The national strategy describes a "significant drop-out (Discontinuation) of 11 percent points between 1st & 3rd dose of Polio & DPT", largest "in rural areas & among poorest or Low educated women" (*9*). [AUTHOR CHECK: add the page number for this quotation and the data year it refers to.] In the 2026 survey, only 34% of children aged 24–35 months had completed the national schedule, 26% in rural areas (*8*).
 
-*Completion deficit = (first dose − third dose) ÷ first dose × 100, the proportion of enrolled children not completing the primary series. The ministry column is computed from the midpoints of its reported ranges. The strategy states the same loss as an 11-percentage-point difference; the two are different quantities and are not interchangeable.
+Programme data point the same way. In 2022, a person-to-person mobile telephone recall programme in the 50 Baghdad primary health care centres with the lowest immunisation performance identified 17 241 children under five with 48 919 overdue doses. Of these children, 87.4% had valid numbers; 6 831 (39.4%) attended and received 13 386 doses, 27.4% of doses overdue (*16*). The programme had no comparison group, and the backlog it found partly reflects pandemic-era disruption.
 
-International estimates are produced by adjudicating between discordant sources: where "data sources are mixed and show large variation, an attempt is made to identify the most likely estimate with consideration of the possible biases in available data" (*8*). That procedure is methodologically defensible, but it means the headline figure by which Iraq is judged internationally is an adjudication, not an observation, and it has settled much closer to administrative reporting than to the country's own survey.
+**Sub-national coverage.** Full immunisation was 40.9% in Tikrit (*13*), 63% in Basrah (*17*), 64.1% in Khanaqin, Diyala (*12*), 68.0% in rural Al-Mada'in (*14*), and 50% among ever-vaccinated children in Al-Kut (*15*). These values bracket the national basic-immunisation figure of 53% in 2026 (*8*). Immunisation non-compliance was 49.7% in Al-Diwaniyah, highest for inactivated polio vaccine (35.7%), measles–rubella vaccine (34.3%) and the third pentavalent dose (25.3%) (*18*). In Salah al-Din, 274 of 359 children studied were defaulters (*19*). In Kufa, 68.8% of measles doses were given at the appropriate age, 29.4% late and 1.8% not at all (*11*).
 
-**The sub-national literature agrees with the survey, not the estimate.** Across governorates, full immunisation was 40.9% in Tikrit (*9*), 63% in Basrah (*10*), 64.1% in Khanaqin, Diyala (*11*), 68.0% in rural Al-Mada'in (*12*), and 50% among children in Al-Kut who had ever been vaccinated (*13*). Immunisation non-compliance was 49.7% in Al-Diwaniyah, highest for inactivated polio vaccine (35.7%), measles–rubella vaccine (34.3%) and the third pentavalent dose (25.3%) (*14*). In Salah al-Din, 274 of 359 children were defaulters (*15*). In Kufa, 68.8% of measles doses were age-appropriate, 29.4% delayed and 1.8% never given (*16*). Not one of these figures approaches the 84–93% third-dose coverage reported internationally.
+**Missed opportunities.** Reported prevalence was 61% in Hilla (*20*) and 13% in Thi-Qar (*21*); a third study, in Al-Karkh, reported "224.5%" (*22*), a figure that cannot be a prevalence and was not used. Definitions differed, which accounts for part of the range. In Thi-Qar, 52.7% of missed opportunities were attributed to health care providers and 1.7% to the facility (*21*). In Wasit, training vaccinators improved immunisation session practice (*23*).
 
-**The deficit is one of completion.** The national strategy states plainly that "there is significant drop-out (Discontinuation) of 11 percent points between 1st & 3rd dose of Polio & DPT", and that the largest dropout is "in rural areas & among poorest or Low educated women" (*7*). The sharpest demonstration is interventional: in 50 of Baghdad's lowest-performing primary health care centres, a person-to-person mobile telephone recall programme identified **17 241 children under five with 48 919 overdue doses**; 87.4% had reachable numbers, 87.5% of respondents agreed to an appointment, and 6 831 children were ultimately vaccinated (*17*). Overdue doses on that scale, in a small fraction of one governorate's centres, cannot be reconciled with near-complete coverage.
+**Demand-side findings.** Maternal education, residence, family size, birth order, distance and economic status predicted incompleteness across settings (*12,15,18,19,24*). Barriers in Duhok were distrust, fear of adverse effects, misinformation and cost (*25*). In Sulaymaniyah, 79.7% of caregivers had good knowledge and 67.2% positive attitudes, but only 39.7% good practice (*26*).
 
-**Zero-dose children exist, concentrated rurally.** Although no Iraqi study adopts the zero-dose construct as its primary outcome, several report unvaccinated proportions: 1.8% in Kufa (*16*), 2.5% in Khanaqin (*11*), 2.8% in Tikrit (*9*), 10.5% in rural Al-Mada'in (*12*) and 14.8% in Al-Kut (*13*). The national average conceals a rural gradient of the kind the household survey also shows.
-
-**Missed opportunities are measured incoherently.** Reported prevalence was 61% in Hilla (*18*), 13% in Thi-Qar (*19*) and, in Al-Karkh, "224.5%" (*20*) — a figure that cannot be a prevalence and indicates a reporting or computational error; it is noted here rather than used. Where reasons were classified, 52.7% were attributable to the health care provider and only 1.7% to the facility (*19*), locating the problem in clinical practice rather than in infrastructure. Supporting this, training vaccinators in Wasit improved immunisation session practice (*21*).
-
-**Demand-side findings are consistent but secondary.** Maternal education, residence, family size, birth order, distance and economic status predict incompleteness across settings (*11,13,14,15,22*). Barriers in Duhok were distrust, fear of adverse effects, misinformation and cost (*23*). In Sulaymaniyah, 79.7% of caregivers had good knowledge and 67.2% positive attitudes, but only 39.7% good practice (*24*) — a knowledge–practice gap that demand-side interventions alone will not close.
-
-**Disease data question effectiveness, not only coverage.** Among 200 laboratory-confirmed paediatric measles cases in Ramadi, 71% were breakthrough infections in children who had received at least one dose, with pneumonia in 77% and encephalitis in 23% (*25*). In Najaf, only 48% of 418 suspected under-five measles cases had received any measles dose over 2006–2018 (*26*). In Babylon and Karbala, 76% of 93 confirmed cases (71 children) were unvaccinated (*27*). A 71% breakthrough proportion is not explained by coverage alone and raises questions about cold chain, dose quality and the counting of campaign doses.
+**Measles.** In Najaf, only 48% of 418 suspected under-five measles cases in 2006–2018 had received any measles dose (*27*), and in Babylon and Karbala 76% of 93 confirmed cases were unvaccinated (*28*), consistent with the high unvaccinated proportions in those areas. A case series of 200 laboratory-confirmed paediatric cases in Ramadi in 2023–2024 reported 71% with at least one dose, pneumonia in 77% and encephalitis in 23% (*29*). That report has not yet completed peer review, 32% of its cases were infants under 12 months, and its methods and limitations describe vaccination status differently, so it is not used to draw conclusions about vaccine effectiveness.
 
 ## Discussion
 
-**Principal finding.** Iraq's exclusion from regional zero-dose priority lists is defensible on first-dose coverage and misleading on everything else. The deficit is one of completion: on the country's own survey evidence more than half of Iraqi children, and nearly two in three in rural areas, are not fully vaccinated, while first contact is nearly universal. A strategy built on the zero-dose construct addresses the smaller deficit and intervenes at the wrong point in the cascade. This is not an argument against the construct, which identifies the most excluded children globally; it is an argument that a construct calibrated on the median high-burden state misdescribes the atypical one, and that country strategies should follow the shape of the local deficit rather than the classification of the state.
+**Principal findings.** Iraq has two immunisation deficits of different size and shape. The larger, nationally, is incomplete vaccination after first contact: about one in five children who start the DTP series do not complete it, and two in three children aged 24–35 months have not completed the national schedule. The second is a concentrated population of children who have never been vaccinated, small nationally but reaching more than a quarter of children in Salah al-Din and Najaf. A national strategy aimed only at first contact would miss most under-vaccinated children; one aimed only at completion would miss the governorates where first contact is failing. Iraq's absence from regional zero-dose analyses partly reflects their focus on Gavi-supported countries, and should not be read as evidence that Iraq has few zero-dose children.
 
-**The measurement finding is of equal weight.** A 22-point gap between the international third-dose estimate and the national survey for the same year is not a rounding difference, and the sub-national literature falls on the survey's side of it. Until that gap is explained, single-year national point estimates should not be read as statements of fact about Iraqi children, and the 71% measles breakthrough proportion should be treated as a signal that doses recorded are not always doses protecting.
+**Measurement.** For recent cohorts, the international estimate and the national survey differ by more than 20 points for DTP3, and the survey's count of children with no vaccine exceeds the estimate's penta-zero-dose figure. Comparisons must be made by birth cohort: for the 2016 cohort the 2018 survey and the estimate were close, and a gap computed across mismatched years overstates disagreement. The survey finding for 2026 comes from a preliminary statistical snapshot and should be confirmed against the final survey report. Until the sources are reconciled, single-year national estimates should not be read as precise statements about Iraqi children.
 
-**What is new, and what is not.** The dropout itself is not a discovery: the Government of Iraq states it in its own strategy and quantifies it at 11 points (*7*). What is absent is its treatment in the peer-reviewed literature, its quantification against the competing data systems, and its reflection in global and regional targeting. The gap is one of evidence and of framing, not of national awareness — and the policy instruments that follow are national ones that already exist on paper.
+**What is new.** Dropout is not a new observation: the national strategy states it (*9*). What has been missing is its synthesis with the peer-reviewed literature, a cohort-matched comparison of the data systems, and governorate-level evidence that zero-dose children are concentrated in a few governorates.
 
-**Appraisal.** Findings were interrogated rather than accepted. Most Iraqi studies sample clinic attenders to explain the behaviour of non-attenders, which biases coverage upward and determinants towards the reachable. Samples are small (150–1 039) except where charts or programme records were used. The Al-Karkh missed-opportunity figure is internally impossible (*20*). Definitions of "incomplete", "delayed", "defaulter" and "missed opportunity" are not standardised, which alone accounts for part of the 13%-to-61% range. The Basrah report carries two different digital object identifiers in its own text and in the indexing record. Only two studies were interventional, and one of those is indexed twice, as a preprint and as a journal article.
+**Appraisal.** Most Iraqi studies sample clinic attenders to describe non-attenders, which biases coverage upward and misses never-vaccinated children, as the Kufa and Tikrit results suggest. Definitions of "incomplete", "delayed", "defaulter" and "missed opportunity" are not standardised. Several included articles appear in journals whose indexing should be checked, and two cited records lack full bibliographic details. Only two studies were interventional, neither controlled.
 
-**Limitations.** (1) Thirty-eight open-access records could not be retrieved because publishers blocked automated access, and 38 paywalled records were not examined; several are Iraqi. (2) Screening and extraction were single-reviewer. (3) The review was not prospectively registered. (4) Only English-language records were retrieved; Arabic-language Iraqi literature exists. (5) One included source (*28*) was available only as a scanned image and is cited for provenance, not findings. (6) No formal risk-of-bias instrument was applied. (7) No retraction-register screening was performed. (8) Ministry figures were read from the national strategy rather than from the annual reports themselves.
+**Limitations.** (1) Seventy-six candidate records could not be obtained, including Iraqi studies of displaced children, immunisation timeliness in Baghdad, coverage in Basrah and Mosul, and completion during the pandemic in Hadeetha, and the 2018 survey report itself; survey values for 2011 and 2018 were taken from the WHO/UNICEF country profile. (2) Searching relied on PubMed and supplementary methods; Scopus, the Index Medicus for the Eastern Mediterranean Region and Arabic-language literature were not searched. (3) Screening and extraction were single-reviewer. (4) The review was not registered and no formal risk-of-bias tool was applied. (5) The 2026 survey results are from a preliminary snapshot. (6) Strategy figures are quoted as published and were not checked against the ministry's annual reports.
 
 ## Conclusion
 
-Iraq is not a zero-dose country, and it is not a well-covered one either. Three measurement systems disagree by up to 22 percentage points; the country's own survey finds fewer than half of children fully vaccinated and fewer than two in five in rural areas; sub-national studies find full immunisation between 41% and 68%; and a single recall programme in 50 centres found almost 49 000 overdue doses. The immunisation problem in Iraq should be redefined as one of schedule completion, provider practice and data integrity. Three priorities follow: a governorate-disaggregated enumeration that counts both never-vaccinated and incompletely vaccinated children; reconciliation of administrative, survey and estimated coverage before the next strategy period; and evaluation of provider-directed interventions, since more than half of missed opportunities were attributed to providers and the one tested recall programme worked.
+Iraq is not a zero-dose country in the regional sense, but neither is it well covered. Two in three children aged 24–35 months have not completed the national schedule, about one in five children who start the DTP series do not finish it, and in Salah al-Din and Najaf more than a quarter of children have received no vaccine. Three priorities follow: a governorate-level enumeration of both never-vaccinated and incompletely vaccinated children, starting where the survey finds the highest zero-dose proportions; reconciliation of official, survey and estimated coverage by birth cohort before the next strategy period; and controlled evaluation of defaulter tracing and provider-directed interventions, including recall programmes of the kind shown to be feasible in Baghdad.
 
 ## Declarations
 
 **Funding.** None.
 
-**Competing interests.** None declared. One source discussing vaccine programme expansion in Iraq (*29*) has co-authors employed by a vaccine manufacturer; it is cited for context only.
+**Competing interests.** None declared.
 
-**Use of artificial intelligence in writing.** An artificial-intelligence assistant (Claude, Anthropic) was used to: screen and organise the source corpus; extract text and findings from retrieved documents; compute the completion deficits in Table 1 from published coverage figures; and draft and revise the manuscript. Every figure reported was read from the cited source and checked against it. The author reviewed, corrected and approved all content and citations, and is solely responsible for the interpretation and conclusions.
+**Use of artificial intelligence in writing.** An artificial-intelligence assistant (Claude, Anthropic) was used to screen and organise the source corpus, extract text and findings from retrieved documents, compute the derived measures in Table 1, and draft and revise the manuscript. The author checked the reported figures against the cited sources, and is responsible for the content, interpretation and conclusions. [AUTHOR CHECK: confirm this statement after your own final check of the figures.]
+
+## Tables
+
+**Table 1. Iraqi immunisation coverage by data source, matched by birth cohort (%).**
+
+| Indicator | MICS 2011 (born 2010) | WUENIC 2010 | MICS 2018 (born 2016) | WUENIC 2016 | MICS 2026 | WUENIC 2024 | WUENIC 2025 |
+|---|---|---|---|---|---|---|---|
+| DTP1 | 86.1 | 86 | 85.9 | 71 | n/a | 97 | 96 |
+| DTP3 | 70.1 | 74 | 68.8 | 71 | 64 | 90 | 84 |
+| MCV1 | 75.4 | 75 | 71.0 | 79 | 70 | 96 | 95 |
+| Zero-dose (100 − DTP1) | 13.9 | 14 | 14.1 | 29 | n/a | 3 | 4 |
+| No vaccine at all | not extracted | – | not extracted | – | 7 | – | – |
+| Completion deficit* | 18.6 | 14.0 | 19.9 | 0.0 | – | 7.2 | 12.5 |
+
+Sources: WHO/UNICEF country profile for Iraq, 2025 revision, for WUENIC values and the 2011 and 2018 survey results (*7*); MICS 2026 statistical snapshot for 2026 (*8*). MICS survey columns are children aged 12–23 months. In 2026 the MCV1 figure is the first dose of measles–rubella vaccine, no vaccine at all is for children aged 12–23 months, and the snapshot does not state the age group for its DTP3 figure; n/a, not given in the snapshot. DTP1 and DTP3, first and third doses of diphtheria–tetanus–pertussis-containing vaccine; MCV1, first dose of measles-containing vaccine; MICS, Multiple Indicator Cluster Survey; WUENIC, WHO/UNICEF estimates of national immunization coverage. *Completion deficit = (DTP1 − DTP3) ÷ DTP1 × 100. WUENIC 2024 and 2025 are shown because children aged 12–23 months in early 2026 were born in 2024–2025.
+
+**Table 2. Iraqi sources included in the synthesis.**
+
+| Ref | Setting | Year | Design and population | Main finding |
+|---|---|---|---|---|
+| 13 | Tikrit, Salah al-Din | 2021 | Cross-sectional; children aged 5 years | Full immunisation 40.9%; unvaccinated 2.8% |
+| 17 | Basrah | 2025 | Cross-sectional | Full immunisation 63% |
+| 12 | Khanaqin, Diyala | 2021 | Cross-sectional; children 2–5 years at primary health care centres | Full immunisation 64.1%; unvaccinated 2.5% |
+| 14 | Al-Mada'in, Baghdad (rural) | 2026 | Cross-sectional | Full immunisation 68.0%; unvaccinated 10.5% |
+| 15 | Al-Kut, Wasit | 2024 | Cross-sectional | Full immunisation 50% of ever-vaccinated; unvaccinated 14.8% |
+| 18 | Al-Diwaniyah, Al-Qadisiyah | 2026 | Cross-sectional; mothers at primary health care centres | Non-compliance 49.7% |
+| 19 | Salah al-Din | 2021 | Cross-sectional; 359 children | 274 defaulters |
+| 11 | Kufa, Najaf | 2024 | Cross-sectional; measles dose timing | 68.8% on time, 29.4% late, 1.8% never |
+| 16 | Baghdad (Karkh and Rusafa), 50 centres | 2026 (data 2022) | Uncontrolled intervention; 17 241 overdue children | 39.4% of children and 27.4% of overdue doses vaccinated |
+| 20 | Hilla, Babylon | 2023 | Retrospective record review | Missed opportunities 61% |
+| 21 | Thi-Qar | 2024 | Cross-sectional; children under 5 at primary health care centres | Missed opportunities 13%; 52.7% attributed to providers |
+| 22 | Al-Karkh, Baghdad | 2025 | Cross-sectional | Reported 224.5%; not usable |
+| 23 | Wasit | 2019 | Uncontrolled training intervention | Session practice improved |
+| 24 | Iraq | 2014 | Cross-sectional; parents | Determinants of low awareness |
+| 25 | Duhok | 2025 | Cross-sectional | Barriers: distrust, fear of adverse effects, misinformation, cost |
+| 26 | Sulaymaniyah | 2026 | Cross-sectional; caregivers | Good knowledge 79.7%, positive attitude 67.2%, good practice 39.7% |
+| 29 | Ramadi, Anbar | 2026 | Case series; 200 confirmed measles cases, 2023–2024; not yet peer reviewed | 71% with ≥1 dose; 32% infants under 12 months |
+| 27 | Najaf | 2021 | Surveillance analysis; 418 suspected cases under 5, 2006–2018 | 48% with any measles dose |
+| 28 | Babylon and Karbala | 2024 | Retrospective; 93 confirmed cases | 76% unvaccinated |
+| 9 | National | 2025 | National strategy document | Dropout of 11 percentage points between first and third doses |
 
 ## References
 
@@ -133,58 +152,58 @@ Iraq is not a zero-dose country, and it is not a well-covered one either. Three 
 
 2. World Health Organization, United Nations Children's Fund. Progress and challenges with achieving universal vaccine access and immunization coverage. Geneva: World Health Organization, 2026. https://cdn.who.int/media/docs/default-source/immunization/wuenic/wuenic-progress-and-challenges.pdf
 
-3. Wonodi C, Farrenkopf BA. Defining the zero dose child: a comparative analysis of two approaches across 82 low- and middle-income countries. Vaccines. 2023;11(10):1543. https://doi.org/10.3390/vaccines11101543
+3. Abdel Majeed Z, Ahmad N, Mere O, et al. Innovative and sustainable solutions for reducing 'zero-dose' vaccination: how can the region respond? Front Public Health. 2025;13:1652977. https://doi.org/10.3389/fpubh.2025.1652977
 
-4. Headley TY, Shay CW, Tozan Y. The impact of armed conflict on vaccination coverage: a systematic review of empirical evidence from 1985 to 2025. Confl Health. 2025;19(1):71. https://doi.org/10.1186/s13031-025-00708-7
+4. Wonodi C, Farrenkopf BA. Defining the zero dose child: a comparative analysis of two approaches and their impact on assessing the zero dose burden and vulnerability profiles across 82 low- and middle-income countries. Vaccines (Basel). 2023;11(10):1543. https://doi.org/10.3390/vaccines11101543
 
-5. Elmahdy E, et al. Reaching zero-dose children through the Big Catch-Up initiative in the Eastern Mediterranean Region. Int J Equity Health. 2026. https://doi.org/10.1186/s12939-026-03107-3
+5. Elmahdy E, Mere O, Farrukh S, Alyousfi MN, Kissa J. Reaching zero-dose children through the Big Catch-Up initiative in the Eastern Mediterranean Region. Int J Equity Health. 2026;25(1). https://doi.org/10.1186/s12939-026-03107-3
 
-6. Abdel Majeed Z, et al. Innovative and sustainable solutions for reducing 'zero-dose' vaccination: how can the region (EMR) respond? Front Public Health. 2025. https://doi.org/10.3389/fpubh.2025.1652977
+6. Headley TY, Shay CW, Tozan Y. The impact of armed conflict on vaccination coverage: a systematic review of empirical evidence from 1985 to 2025. Confl Health. 2025;19(1):71. https://doi.org/10.1186/s13031-025-00708-7
 
-7. Federal Government of Iraq. Iraq national strategy for women's, children's and adolescents' health 2025–2030. Baghdad: Government of Iraq, 2025. https://storage.nodesbox.com/phd.iq/2025/04/23/2025_04_23_12217996329_330968465.pdf
+7. World Health Organization, United Nations Children's Fund. Iraq: WHO and UNICEF estimates of immunization coverage: 2025 revision. Geneva and New York: WHO and UNICEF, 2026. https://data.unicef.org/wp-content/uploads/cp/immunisation/wuenic_irq.pdf
 
-8. World Health Organization, United Nations Children's Fund. WHO/UNICEF estimates of national immunization coverage: methodology notes, 2025 revision. Geneva: World Health Organization, 2026. https://www.who.int/docs/default-source/immunization/immunization-coverage/wuenic-methodology.pdf
+8. United Nations Children's Fund Iraq. Iraq Multiple Indicator Cluster Survey 2026 (seventh round): statistical snapshot, vaccinations in the first years of life. Baghdad: UNICEF Iraq, 2026. https://www.unicef.org/iraq/media/4481/file/MICS-Statistical-Snapshot_IRQ_English.pdf.pdf
 
-9. Yosif H, Ibraheem NM, et al. Assessment of the coverage rate of Expanded Programme of Immunization among five-year children in Tikrit city, Iraq. Indian J Forensic Med Toxicol. 2021;15(4). https://doi.org/10.37506/ijfmt.v15i4.17167
+9. Federal Government of Iraq. Iraq national strategy for women's, children's and adolescents' health 2025–2030. Baghdad: Government of Iraq, 2025. https://storage.nodesbox.com/phd.iq/2025/04/23/2025_04_23_12217996329_330968465.pdf
 
-10. Essa HS, Abdulrahem DM, Waheeb HN. Overview of immunization coverage and determinants for children. Med Forum. 2025;36(3):17-21. https://doi.org/10.60110/medforum.360304
+10. World Health Organization, United Nations Children's Fund. WHO/UNICEF estimates of national immunization coverage: methodology notes, 2025 revision. Geneva: World Health Organization, 2026. https://www.who.int/docs/default-source/immunization/immunization-coverage/wuenic-methodology.pdf
 
-11. Ali S, Abdul Raheem Y. Prevalence of incomplete vaccination and associated factors in children (2–5 years) attending primary health care centres in Khanaqin district, Diyala. Iraqi Postgrad Med J. 2021. https://doi.org/10.52573/ipmj.2021.174631
+11. Khadim HMJ, Mahmood AA. Factors associated with appropriateness of vaccination age coverage for measles vaccine in Kufa district, Najaf governorate, Iraq. South East Eur J Public Health. 2024. https://doi.org/10.70135/seejph.vi.990
 
-12. Hamza ER. Evaluation of maternal health awareness and its influence on child vaccination coverage in rural areas of Al-Mada'in district. Al-Nisour J Med Sci. 2026. https://doi.org/10.70492/2664-0554.1181
+12. Ali S, Abdul Raheem Y. Prevalence of incomplete vaccination and associated factors in children (2–5 years) attending primary health care centres in Khanaqin district, Diyala. Iraqi Postgrad Med J. 2021. https://doi.org/10.52573/ipmj.2021.174631
 
-13. Taher TMJ, Daadoush SI, Aoun S. The reasons behind incomplete children vaccination in a sample from Iraqi society. Istanbul: DergiPark, 2024. https://openalex.org/W4416548199
+13. Yosif H, Ibraheem NM, et al. Assessment of the coverage rate of Expanded Programme of Immunization among five-year children in Tikrit city, Iraq. Indian J Forensic Med Toxicol. 2021;15(4). https://doi.org/10.37506/ijfmt.v15i4.17167
 
-14. Hussein AJ, Mutlag SS. Determinants of delayed and missed childhood immunization among mothers attending primary healthcare centres in Al-Diwaniyah city, Iraq. UPI J Pharm Med Health Sci. 2026. https://openalex.org/W7222376307
+14. Hamza ER. Evaluation of maternal health awareness and its influence on child vaccination coverage in rural areas of Al-Mada'in district. Al-Nisour J Med Sci. 2026. https://doi.org/10.70492/2664-0554.1181
 
-15. Hameed IK, Hamad A, et al. Assessment of reasons and factors affecting childhood immunization defaulters in Salah al-Din province, Iraq. Med J Tikrit Univ. 2021;27(2). https://doi.org/10.25130/mjotu.27.2021.24
+15. Taher TMJ, Daadoush SI, Aoun S. The reasons behind incomplete children vaccination in a sample from Iraqi society. 2024. https://openalex.org/W4416548199 [AUTHOR CHECK: add the journal name, volume, pages and DOI]
 
-16. Khadim HMJ, Mahmood AA. Factors associated with appropriateness of vaccination age coverage for measles vaccine in Kufa district, Najaf governorate, Iraq. South East Eur J Public Health. 2024. https://doi.org/10.70135/seejph.vi.990
+16. Jabbar F, Kadhim KA, Alhilfi RA, Lami F, Chitheer A, Rawaf S, et al. Using mobile phone re-call notification as a primary care practice to improve vaccination uptake for children under five in Baghdad, Iraq, 2022. J Public Health Res. 2026;15(3):22799036261470482. https://doi.org/10.1177/22799036261470482
 
-17. Jabbar F, Kadhim KA, Alhilfi R, Lami F, Chitheer A, et al. Using mobile phone recall notification as a primary care practice to improve vaccination uptake for children under five in Baghdad. J Public Health Res. 2026. https://doi.org/10.1177/22799036261470482
+17. Essa HS, Abdulrahem DM, Waheeb HN. Overview of immunization coverage and determinants for children. Med Forum. 2025;36(3):17-21. https://doi.org/10.60110/medforum.360304
 
-18. Obaid AF, et al. Assessment of missing opportunity of vaccination at primary health care centre: a retrospective study in Hilla, Babylon. J Contemp Med Sci. 2023;9(1). https://doi.org/10.22317/jcms.v9i1.1321
+18. Hussein AJ, Mutlag SS. Determinants of delayed and missed childhood immunization among mothers attending primary healthcare centres in Al-Diwaniyah city, Iraq. UPI J Pharm Med Health Sci. 2026. https://openalex.org/W7222376307 [AUTHOR CHECK: add volume, pages and DOI]
 
-19. Jassim SR, Mahmood SA. Missed opportunities for immunization among children under 5 years in primary healthcare centres in Thi-Qar city. Int J Multidiscip Res Growth Eval. 2024;5(5):619-623. https://doi.org/10.54660/.ijmrge.2024.5.5.619-623
+19. Hameed IK, Hamad A, et al. Assessment of reasons and factors affecting childhood immunization defaulters in Salah al-Din province, Iraq. Med J Tikrit Univ. 2021;27(2). https://doi.org/10.25130/mjotu.27.2021.24
 
-20. Kafi HM, Rashid B, Sajem K. Assessment of missed opportunities of immunization among children below five years attending primary health centres in Al-Karkh, Baghdad. Al-Rafidain J Med Sci. 2025;8(2 Special). https://doi.org/10.54133/ajms.v8i2(special).1468
+20. Obaid AF, et al. Assessment of missing opportunity of vaccination at primary health care centre: a retrospective study in Hilla, Babylon. J Contemp Med Sci. 2023;9(1). https://doi.org/10.22317/jcms.v9i1.1321
 
-21. Amily A, Lami F, Khader Y. Impact of training of primary health care centres' vaccinators on immunization session practices in Wasit governorate, Iraq. JMIR Public Health Surveill. 2019. https://doi.org/10.2196/14451
+21. Jassim SR, Mahmood SA. Missed opportunities for immunization among children under 5 years in primary healthcare centres in Thi-Qar city. Int J Multidiscip Res Growth Eval. 2024;5(5):619-623. https://doi.org/10.54660/.ijmrge.2024.5.5.619-623
 
-22. Allela OQB, Bahari MB, et al. Factors underlying inadequate parents' awareness regarding paediatric immunization: findings of a cross-sectional study in Iraq. BMC Pediatr. 2014;14:29. https://doi.org/10.1186/1471-2431-14-29
+22. Kafi HM, Rashid B, Sajem K. Assessment of missed opportunities of immunization among children below five years attending primary health centres in Al-Karkh, Baghdad. Al-Rafidain J Med Sci. 2025;8(2 Special). https://doi.org/10.54133/ajms.v8i2(special).1468
 
-23. Shukri A, Mohammed B, et al. Barriers to and facilitators of early childhood immunization in Duhok city, Iraq. Fam Med Prim Care Rev. 2025. https://doi.org/10.5114/fmpcr.2025.153092
+23. Amily A, Lami F, Khader Y. Impact of training of primary health care centres' vaccinators on immunization session practices in Wasit governorate, Iraq. JMIR Public Health Surveill. 2019. https://doi.org/10.2196/14451
 
-24. Ahmed LS, Majeed BN. Socio-demographic determinants of caregivers' knowledge, attitudes and practices toward childhood immunization in Sulaymaniyah city, Iraq. UHD J Sci Technol. 2026;10(2):96-105. https://doi.org/10.21928/uhdjst.v10n2y2026.pp96-105
+24. Allela OQB, Bahari MB, et al. Factors underlying inadequate parents' awareness regarding paediatric immunization: findings of a cross-sectional study in Iraq. BMC Pediatr. 2014;14:29. https://doi.org/10.1186/1471-2431-14-29
 
-25. Ammar A, Khalil M, Mohammed AE. High measles complication rates and vaccine breakthroughs among paediatric cases in Iraq: a cross-sectional study. F1000Res. 2026;15:151. https://doi.org/10.12688/f1000research.173528.1
+25. Shukri A, Mohammed B, et al. Barriers to and facilitators of early childhood immunization in Duhok city, Iraq. Fam Med Prim Care Rev. 2025. https://doi.org/10.5114/fmpcr.2025.153092
 
-26. Jawad AW, et al. Epidemiological characteristics of under-five measles cases, Al-Najaf Al-Ashraf province, Iraq, 2006–2018. Kufa J Nurs Sci. 2021. https://doi.org/10.36321/kjns.vi20211.440
+26. Ahmed LS, Majeed BN. Socio-demographic determinants of caregivers' knowledge, attitudes and practices toward childhood immunization in Sulaymaniyah city, Iraq. UHD J Sci Technol. 2026;10(2):96-105. https://doi.org/10.21928/uhdjst.v10n2y2026.pp96-105
 
-27. A retrospective study of outbreak and vaccination on measles inflammation (Babylon and Karbala). J Angiother. 2024. https://doi.org/10.25163/angiotherapy.829533
+27. Jawad AW, et al. Epidemiological characteristics of under-five measles cases, Al-Najaf Al-Ashraf province, Iraq, 2006–2018. Kufa J Nurs Sci. 2021. https://doi.org/10.36321/kjns.vi20211.440
 
-28. al-Sheikh OG, et al. Immunization coverage among children born between 1989 and 1994 in Salah al-Din governorate, Iraq. East Mediterr Health J. 1999;5(5):933-938. https://doi.org/10.26719/1999.5.5.933
+28. A retrospective study of outbreak and vaccination on measles inflammation (Babylon and Karbala). J Angiother. 2024. https://doi.org/10.25163/angiotherapy.829533 [AUTHOR CHECK: add the authors]
 
-29. Al-Jumaili A, Dawood H, Ikram D, Al-Jabban A. Pneumococcal disease: global disease prevention strategies with a focus on the challenges in Iraq. Int J Gen Med. 2023;16. https://doi.org/10.2147/ijgm.s409476
+29. Ammar A, Khalil M, Mohammed AE. High measles complication rates and vaccine breakthroughs among paediatric cases in Iraq: a cross-sectional study [version 1; awaiting peer review]. F1000Res. 2026;15:151. https://doi.org/10.12688/f1000research.173528.1
 
-*Note to the editorial office: a 219-record retrieval log, the full extraction table for the 26 Iraqi sources, and the governorate-level synthesis matrix are held by the author and available on request. EMHJ does not publish supplementary material, so these are not submitted.*
+*Note to the editorial office: the 219-record retrieval log and the full extraction sheet for the included sources are held by the author and available on request.*
