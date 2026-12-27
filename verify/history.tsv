@@ -25,3 +25,12 @@ ts	id	event	commit	hash	note	result
 2026-12-27T14:48:57Z	car-visible	run	15518a0	9df079decfa4587b	exit 1, 2 s	broken
 2026-12-27T14:48:59Z	turn-keeps-road	run	15518a0	9df079decfa4587b	exit 1, 1.9 s	broken
 2026-12-27T14:49:01Z	row-passable	run	15518a0	9df079decfa4587b	exit 1, 1.8 s	broken
+2026-12-27T14:49:40Z	car-visible	run	1aab1f4	9df079decfa4587b	exit 0, 1.8 s	holds
+2026-12-27T14:49:41Z	turn-keeps-road	run	1aab1f4	9df079decfa4587b	exit 0, 1.7 s	holds
+2026-12-27T14:49:43Z	row-passable	run	1aab1f4	9df079decfa4587b	exit 0, 1.7 s	holds
+2026-12-27T14:49:50Z	car-visible	mutate	1aab1f4	9df079decfa4587b	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/car-visible.txt	killed 2 of 2
+2026-12-27T14:50:01Z	turn-keeps-road	mutate	1aab1f4	9df079decfa4587b	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/turn-keeps-road.txt	killed 5 of 5
+2026-12-27T14:50:11Z	row-passable	mutate	1aab1f4	9df079decfa4587b	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/row-passable.txt	killed 4 of 4
+2026-12-27T14:50:11Z	car-visible	sync	1aab1f4	9df079decfa4587b	read rowSpacing and handleViewportChange after the crossing fix: spacing is wider and grace follows the lane width, the sentence still describes them	holds
+2026-12-27T14:50:11Z	turn-keeps-road	sync	1aab1f4	9df079decfa4587b	read rowSpacing and handleViewportChange after the crossing fix: spacing is wider and grace follows the lane width, the sentence still describes them	holds
+2026-12-27T14:50:11Z	row-passable	sync	1aab1f4	9df079decfa4587b	read rowSpacing and handleViewportChange after the crossing fix: spacing is wider and grace follows the lane width, the sentence still describes them	holds

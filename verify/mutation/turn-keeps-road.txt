@@ -13,8 +13,8 @@ Edits are single and come from a fixed list, so a defect that needs two is not m
 The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
 
 every defect
-  killed    mygame.html:678  edit: rivals keep old lane position. exit 1
-  killed    mygame.html:679  edit: rivals jump against the player. exit 1
-  killed    mygame.html:684  edit: coins keep old lane. exit 1
-  killed    mygame.html:705  edit: blank road. exit 1
-  killed    mygame.html:698  edit: next row spawned at the old pace, on top of or far from the last. exit 1
+  killed    mygame.html:679  edit: rivals keep old lane position. exit 1
+  killed    mygame.html:680  edit: rivals jump against the player. exit 1
+  killed    mygame.html:685  edit: coins keep old lane. exit 1
+  killed    mygame.html:706  edit: blank road. exit 1
+  killed    mygame.html:699  edit: next row spawned at the old pace, on top of or far from the last. exit 1

@@ -1,9 +1,9 @@
 # made by 100x verify mutate
 # command: node verify/road.check.mjs
-# defect: mygame.html:678 edit: rivals keep old lane position
+# defect: mygame.html:679 edit: rivals keep old lane position
 # exit: 1
-# digest: 4dc7aa6182b6f4a8
-FAIL  turn-keeps-road. a planted defect made the check fail at mygame.html:678: edit: rivals keep old lane position (exit 1)
+# digest: a1d7177ce6d34adc
+FAIL  turn-keeps-road. a planted defect made the check fail at mygame.html:679: edit: rivals keep old lane position (exit 1)
 web fonts loaded: sizes measured with and without them
 ok   badges apart: 14 of 14
 ok   car never hidden: 42 of 42
@@ -19,8 +19,8 @@ ok   tap targets 44px: 266 of 266
 ok   time to react: 14 of 14
 ok   turning keeps the distance: 4 of 4
 FAIL turning keeps the lanes: 0 of 4
-       320x568 turned cars off their lane by 140,108,124 px
        390x844 turned cars off their lane by 247,208,227 px
+       320x568 turned cars off their lane by 140,108,124 px
        844x390 turned cars off their lane by 247,208,227 px
        768x1024 turned cars off their lane by 128,128,128 px
 ok   turning never ends the round: 4 of 4

@@ -14,6 +14,6 @@ The automatic edits read JavaScript and TypeScript. --edits takes a list of edit
 
 every defect
   killed    mygame.html:486  edit: rows too tight. exit 1
-  killed    mygame.html:630  edit: car length forgotten. exit 1
-  killed    mygame.html:1180  edit: full speed on short screens. exit 1
+  killed    mygame.html:631  edit: car length forgotten. exit 1
+  killed    mygame.html:1181  edit: full speed on short screens. exit 1
   killed    mygame.html:497  edit: road fills a sideways phone. exit 1

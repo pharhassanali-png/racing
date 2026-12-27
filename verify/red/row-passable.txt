@@ -2,30 +2,32 @@
 # command: node verify/road.check.mjs
 # defect: mygame.html:486 edit: rows too tight
 # exit: 1
-# digest: 38ec61bfca610f15
+# digest: b674b04e0050da0d
 FAIL  row-passable. a planted defect made the check fail at mygame.html:486: edit: rows too tight (exit 1)
 web fonts loaded: sizes measured with and without them
 ok   badges apart: 14 of 14
 ok   car never hidden: 42 of 42
-FAIL every row passable: 24 of 42
+FAIL every row passable: 22 of 42
+       768x1024 speed 240: stopped after 1 rows
+       360x640 speed 510: stopped after 1 rows
+       768x1024 speed 510: stopped after 1 rows
+       430x932 speed 510: stopped after 1 rows
+       768x1024 speed 820: stopped after 1 rows
+       360x640 speed 820: stopped after 1 rows
+       320x568 speed 820: stopped after 1 rows
+       390x844 speed 510: stopped after 1 rows
+       430x932 speed 820: stopped after 1 rows
+       390x844 speed 820: stopped after 1 rows
+       360x640 web fonts speed 510: stopped after 1 rows
+       360x640 web fonts speed 820: stopped after 1 rows
        768x1024 web fonts speed 240: stopped after 1 rows
        768x1024 web fonts speed 510: stopped after 1 rows
        768x1024 web fonts speed 820: stopped after 1 rows
-       320x568 web fonts speed 820: stopped after 1 rows
-       320x568 speed 820: stopped after 1 rows
-       360x640 speed 820: stopped after 1 rows
-       430x932 speed 510: stopped after 1 rows
-       390x844 speed 510: stopped after 1 rows
-       768x1024 speed 240: stopped after 1 rows
-       430x932 speed 820: stopped after 1 rows
-       390x844 speed 820: stopped after 1 rows
-       768x1024 speed 510: stopped after 1 rows
-       768x1024 speed 820: stopped after 1 rows
        390x844 web fonts speed 510: stopped after 1 rows
        430x932 web fonts speed 510: stopped after 1 rows
-       360x640 web fonts speed 820: stopped after 1 rows
-       390x844 web fonts speed 820: stopped after 1 rows
        430x932 web fonts speed 820: stopped after 1 rows
+       320x568 web fonts speed 820: stopped after 1 rows
+       390x844 web fonts speed 820: stopped after 1 rows
 ok   menus reachable: 420 of 420
 ok   name field with the keyboard open: 6 of 6
 ok   portrait start unchanged: 3 of 3
