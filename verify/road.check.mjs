@@ -184,6 +184,21 @@ async function swipeCheck() {
   await context.close();
 }
 
+// The keyboard takes half of an upright phone: the name field stays wide, in view, and can be saved.
+async function keyboardCheck([width, height], left) {
+  const { context, page } = await open([width, height]);
+  await page.evaluate(() => { startBtn.click(); stopLoop(); distancePx = 20000; endGame(); });
+  await page.tap('#saveNameInput');
+  await page.setViewportSize({ width, height: left });
+  await page.waitForTimeout(100);
+  const box = await page.locator('#saveNameInput').boundingBox();
+  check('name field with the keyboard open', box.width >= 200 && box.y >= 0 && box.y + box.height <= left, `${width}x${height} field ${Math.round(box.width)} px wide at ${Math.round(box.y)} of ${left}`);
+  await page.fill('#saveNameInput', 'حسن');
+  await page.tap('#saveScoreBtn');
+  check('name field with the keyboard open', await page.evaluate(() => leaderboard[0]?.name) === 'حسن', `${width}x${height} the name was not saved`);
+  await context.close();
+}
+
 // The start of a portrait round is the round the owner tuned.
 async function sameStart() {
   for (const [size, width] of [[[320, 568], 48], [[390, 844], 58.5], [[430, 932], 64.5]]) {
@@ -199,7 +214,7 @@ async function sameStart() {
   }
 }
 
-await Promise.all([...SIZES.map((s) => sizeChecks(s, false)), ...SIZES.map((s) => sizeChecks(s, true)), ...[[390, 844], [320, 568], [844, 390], [768, 1024]].map(rotateCheck), swipeCheck(), sameStart()]);
+await Promise.all([...SIZES.map((s) => sizeChecks(s, false)), ...SIZES.map((s) => sizeChecks(s, true)), ...[[390, 844], [320, 568], [844, 390], [768, 1024]].map(rotateCheck), swipeCheck(), sameStart(), keyboardCheck([320, 568], 300), keyboardCheck([390, 844], 480), keyboardCheck([568, 320], 150)]);
 await browser.close();
 
 console.log(fontsSeen ? 'web fonts loaded: sizes measured with and without them' : 'web fonts did NOT load: sizes measured with the fallback font only');

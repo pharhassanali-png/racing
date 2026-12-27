@@ -374,8 +374,9 @@
     background: rgba(255,202,40,0.28);
     border-color: rgba(255,202,40,0.5);
   }
-  /* A phone held sideways: tighter menus, so the main button shows without scrolling */
-  @media (max-height: 480px) and (orientation: landscape) {
+  /* A phone held sideways: tighter menus, so the main button shows without scrolling.
+     The width keeps out an upright phone whose keyboard is open, which is also short. */
+  @media (max-height: 480px) and (min-width: 500px) {
     .overlay { gap: 8px; padding-top: calc(12px + var(--safe-top)); padding-bottom: calc(12px + var(--safe-bottom)); }
     .overlay h1 { font-size: 30px; line-height: 1.2; }
     .overlay p { font-size: 14px; line-height: 1.6; max-width: 520px; }
