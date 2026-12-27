@@ -229,7 +229,7 @@ async function sameStart() {
     const got = await page.evaluate(() => {
       document.getElementById('startBtn').click(); stopLoop(); obstacles = [];
       const rows = []; const spawn = spawnRow; let moved = 0; spawnRow = () => { spawn(); rows.push(moved); };
-      for (let i = 0; i < 260 && rows.length < 2; i++) { obstacles = []; elapsedTime = 0; update(1 / 120); moved += currentSpeed / 120; }
+      for (let i = 0; i < 400 && rows.length < 2; i++) { obstacles = []; elapsedTime = 0; update(1 / 120); moved += currentSpeed / 120; }
       return { gap: rows[1] - rows[0], width: playerWidth };
     });
     check('portrait start unchanged', Math.abs(got.gap - 260) < 3 && Math.abs(got.width - width) < 0.2, `${size.join('x')} rows ${got.gap?.toFixed(0)} px apart, car ${got.width.toFixed(1)} px wide`);

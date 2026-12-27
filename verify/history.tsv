@@ -22,3 +22,6 @@ ts	id	event	commit	hash	note	result
 2026-12-27T14:47:21Z	car-visible	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds
 2026-12-27T14:47:21Z	turn-keeps-road	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds
 2026-12-27T14:47:21Z	row-passable	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds
+2026-12-27T14:48:57Z	car-visible	run	15518a0	9df079decfa4587b	exit 1, 2 s	broken
+2026-12-27T14:48:59Z	turn-keeps-road	run	15518a0	9df079decfa4587b	exit 1, 1.9 s	broken
+2026-12-27T14:49:01Z	row-passable	run	15518a0	9df079decfa4587b	exit 1, 1.8 s	broken
