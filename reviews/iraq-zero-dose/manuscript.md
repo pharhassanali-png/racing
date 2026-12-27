@@ -1,3 +1,5 @@
+> **SUPERSEDED — do not submit.** This version rests on a PubMed-only search of 22 studies. A corpus of 219 sources (143 full texts, 26 Iraqi) subsequently retrieved contradicts several claims made below, including that no Iraqi study reports unvaccinated proportions, that the evidence covers only six governorates, and that missed opportunities for vaccination are an unevidenced gap. It also adds two data systems the analysis below does not use: ministry statistical reports and the 2011/2018 national household surveys, the latter putting third-dose coverage 22 points below the international estimate. The current version is `emhj-submission.md`. This file is retained for the 26-year coverage series, the derived measures and the verification log only.
+
 # Zero-dose and under-vaccinated children in Iraq, 2000–2025: a systematic review and a re-framing of the immunisation deficit as a continuity problem
 
 **Running title:** Zero-dose and under-vaccinated children in Iraq
