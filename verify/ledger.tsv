@@ -1,0 +1,4 @@
+id	kind	property	covers	covers_hash	command	level	red	status	checked_at	commit	ran_hash
+car-visible	invariant	In every lane the player car is whole on the screen and never under an arrow button	mygame.html	6a91914f91d1d8b2	node verify/road.check.mjs	sampled	verify/red/car-visible.txt	holds	2026-12-27T14:45:39Z	45b7d01	c0c0485ca4b0e492
+turn-keeps-road	postcondition	After the screen changes size every rival is centred in its own lane at the same distance from the player	mygame.html	6a91914f91d1d8b2	node verify/road.check.mjs	sampled	verify/red/turn-keeps-road.txt	holds	2026-12-27T14:45:41Z	45b7d01	c0c0485ca4b0e492
+row-passable	liveness	A player who reacts within 60 ms gets through 40 worst-case rows in a row at any speed, on all seven sizes	mygame.html	6a91914f91d1d8b2	node verify/road.check.mjs	sampled	verify/red/row-passable.txt	holds	2026-12-27T14:45:43Z	45b7d01	c0c0485ca4b0e492

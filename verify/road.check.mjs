@@ -87,6 +87,9 @@ async function sizeChecks(size, fonts) {
     while (t < 20 && !(seen !== null && obstacles[0].y + obstacles[0].height / 2 >= playerY)) { update(1 / 120); t += 1 / 120; if (seen === null && obstacles.length && obstacles[0].y + obstacles[0].height / 2 > 0) seen = t; }
     Math.random = random; return t - seen;
   });
+  // A phone held sideways: the road must not be so wide that two rivals fill the whole view.
+  const lengths = await page.evaluate(() => playerY / (laneWidth * 0.95));
+  check('road ahead', lengths >= 2.5, `${at} ${lengths.toFixed(1)} rival lengths in view`);
   check('time to react', view >= 0.44, `${at} ${view.toFixed(2)}s at top speed`);
 
   // The worst traffic there is: the open lane swaps sides on every row. A player with 60 ms to spare gets through 40 rows.
@@ -156,6 +159,18 @@ async function rotateCheck(size) {
   await page.waitForTimeout(150);
   const state = await page.evaluate(() => { for (let i = 0; i < 6; i++) update(1 / 60); return gameState; });
   check('turning never ends the round', state === 'playing', `${at} and back: ${state}`);
+
+  // The first row spawned after a turn keeps the usual distance to the last one before it.
+  const gap = await page.evaluate(() => {
+    const old = new Set(obstacles);
+    for (let i = 0; i < 2400; i++) {
+      invulnerableTimer = 1; update(1 / 120);
+      const fresh = obstacles.find((o) => !old.has(o));
+      if (fresh) { const before = obstacles.filter((o) => old.has(o)).map((o) => o.y); return before.length ? Math.min(...before) - fresh.y : 1e4; }
+    }
+    return -1;
+  });
+  check('rows keep their spacing after a turn', gap >= 255 && gap <= Math.max(280, 2 * await page.evaluate(() => laneWidth)), `${at} the next row came ${Math.round(gap)} px behind`);
 
   // A menu is up and the size changes, as when the keyboard opens: the road behind must be drawn again.
   const drawn = await page.evaluate(async () => {

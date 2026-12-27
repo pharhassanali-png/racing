@@ -690,12 +690,10 @@ function handleViewportChange() {
     t.y += shiftY;
   }
 
-  // Rows that are now above the top edge would mix with the ones about to be spawned there.
-  const spawnY = -laneWidth * RIVAL_HEIGHT_RATIO / 2;
-  obstacles = obstacles.filter((ob) => ob.y >= spawnY);
-  collectibles = collectibles.filter((item) => item.y >= spawnY);
   if (obstacles.length > 0) {
-    // The next row is due one spacing behind the last one, wherever that one is now.
+    // The next row is due one spacing behind the last one, wherever that one is now. On a shorter
+    // screen that can be above the top edge: the count is then negative, and new rows wait for it.
+    const spawnY = -laneWidth * RIVAL_HEIGHT_RATIO / 2;
     const lastRowY = Math.min(...obstacles.map((ob) => ob.y));
     spawnAccumulator = Math.min(lastRowY - spawnY, rowSpacing());
   }

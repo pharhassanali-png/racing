@@ -1,0 +1,39 @@
+# made by 100x verify mutate
+# command: node verify/road.check.mjs
+# defect: mygame.html:659 edit: car slides under the buttons
+# exit: 1
+# digest: 20b9f74fb8047b09
+FAIL  car-visible. a planted defect made the check fail at mygame.html:659: edit: car slides under the buttons (exit 1)
+web fonts loaded: sizes measured with and without them
+ok   badges apart: 14 of 14
+FAIL car never hidden: 26 of 42
+       390x844 lane 0 under leftBtn
+       390x844 lane 2 under rightBtn
+       360x640 lane 0 under leftBtn
+       360x640 lane 2 under rightBtn
+       320x568 lane 0 under leftBtn
+       320x568 lane 2 under rightBtn
+       360x640 web fonts lane 0 under leftBtn
+       360x640 web fonts lane 2 under rightBtn
+       320x568 web fonts lane 0 under leftBtn
+       320x568 web fonts lane 2 under rightBtn
+       390x844 web fonts lane 0 under leftBtn
+       390x844 web fonts lane 2 under rightBtn
+       430x932 lane 0 under leftBtn
+       430x932 lane 2 under rightBtn
+       430x932 web fonts lane 0 under leftBtn
+       430x932 web fonts lane 2 under rightBtn
+ok   every row passable: 42 of 42
+ok   menus reachable: 420 of 420
+ok   name field with the keyboard open: 6 of 6
+ok   portrait start unchanged: 3 of 3
+ok   road ahead: 14 of 14
+ok   road drawn after a resize: 4 of 4
+ok   rows keep their spacing after a turn: 4 of 4
+ok   swipes: 1 of 1
+ok   tap targets 44px: 266 of 266
+ok   time to react: 14 of 14
+ok   turning keeps the distance: 4 of 4
+ok   turning keeps the lanes: 4 of 4
+ok   turning never ends the round: 4 of 4
+FAILED 1 of 15 checks
