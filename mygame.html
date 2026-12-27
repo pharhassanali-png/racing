@@ -483,8 +483,8 @@ const SPEED_INCREASE_PER_SECOND = 6;   // how much scroll speed grows per second
 const MAX_SPEED = 820;                 // scroll speed cap, px/second
 const ROW_SPACING = 260;               // smallest vertical distance between spawned obstacle rows, px
                                         // (rowSpacing() widens it where a row could not be passed)
-const ROW_REACTION_TIME = 0.1;         // seconds a player gets to start the hardest lane change, two
-                                        // lanes across between two rows
+const ROW_REACTION_TIME = 0.08;        // seconds to spare in the hardest lane change, for a player who
+                                        // starts it only once the row before is fully behind
 const DISTANCE_SCALE = 0.06;           // converts scrolled px into the displayed "meters" score
 const PLAYER_LANE_CHANGE_SPEED = 1000; // how fast the player slides sideways between lanes, px/second
 const MAX_FRAME_DT = 0.05;             // clamp on elapsed time per frame, seconds (avoids big jumps
@@ -621,12 +621,13 @@ function laneCenterX(index) {
 }
 
 // Distance between two rows. The hardest pair leaves only the far lane open, then only the
-// opposite one: the player has to clear the first row, cross, and be out of the middle lane
+// opposite one: the player clears the first row, then crosses the whole middle lane
 // before the second arrives. Wide lanes (longer cars) and high speeds both need more room.
 function rowSpacing() {
   const solid = 1 - HITBOX_SHRINK;
   const carLengths = laneWidth * solid * (RIVAL_HEIGHT_RATIO + PLAYER_WIDTH_RATIO * PLAYER_ASPECT);
-  const crossing = laneWidth * solid * (RIVAL_WIDTH_RATIO + PLAYER_WIDTH_RATIO) / PLAYER_LANE_CHANGE_SPEED;
+  // From the middle of one side lane until the player no longer touches a car in the middle lane
+  const crossing = laneWidth * (1 + solid * (RIVAL_WIDTH_RATIO + PLAYER_WIDTH_RATIO) / 2) / PLAYER_LANE_CHANGE_SPEED;
   return Math.max(ROW_SPACING, carLengths + currentSpeed * (crossing + ROW_REACTION_TIME));
 }
 
@@ -669,7 +670,7 @@ function computeRoadGeometry() {
 // The screen changed size: the phone was turned, a browser bar moved or the keyboard opened.
 // Everything on the road moves with it, keeping its lane and its distance to the player.
 function handleViewportChange() {
-  const oldWidth = displayWidth;
+  const oldLaneWidth = laneWidth;
   const oldPlayerCenterY = playerY + playerHeight / 2;
   computeRoadGeometry();
   const shiftY = playerY + playerHeight / 2 - oldPlayerCenterY;
@@ -699,7 +700,7 @@ function handleViewportChange() {
   }
 
   // Cars change size with the road, and turning a phone takes the player's thumbs away for a moment.
-  if (gameState === "playing" && displayWidth !== oldWidth) {
+  if (gameState === "playing" && laneWidth !== oldLaneWidth) {
     invulnerableTimer = Math.max(invulnerableTimer, ROTATE_GRACE_PERIOD);
   }
   if (rafId === null) render(); // resizing clears the canvas, and no frame is coming to redraw it

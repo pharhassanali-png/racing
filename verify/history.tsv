@@ -19,3 +19,6 @@ ts	id	event	commit	hash	note	result
 2026-12-27T14:45:52Z	car-visible	mutate	45b7d01	c0c0485ca4b0e492	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/car-visible.txt	killed 2 of 2
 2026-12-27T14:46:05Z	turn-keeps-road	mutate	45b7d01	c0c0485ca4b0e492	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/turn-keeps-road.txt	killed 5 of 5
 2026-12-27T14:46:16Z	row-passable	mutate	45b7d01	c0c0485ca4b0e492	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/row-passable.txt	killed 4 of 4
+2026-12-27T14:47:21Z	car-visible	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds
+2026-12-27T14:47:21Z	turn-keeps-road	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds
+2026-12-27T14:47:21Z	row-passable	sync	49bd52f	c0c0485ca4b0e492	read computeRoadGeometry, handleViewportChange and rowSpacing in 49bd52f: only the filter of rows above the edge went away, the sentence still describes them	holds

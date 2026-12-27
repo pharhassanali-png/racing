@@ -92,7 +92,8 @@ async function sizeChecks(size, fonts) {
   check('road ahead', lengths >= 2.5, `${at} ${lengths.toFixed(1)} rival lengths in view`);
   check('time to react', view >= 0.44, `${at} ${view.toFixed(2)}s at top speed`);
 
-  // The worst traffic there is: the open lane swaps sides on every row. A player with 60 ms to spare gets through 40 rows.
+  // The worst traffic there is: the open lane swaps sides on every row. A player who waits until each row
+  // is fully behind, and then takes 60 ms more, gets through 40 rows.
   for (const seconds of [0, 45, 1000]) {
     const run = await page.evaluate((seconds) => {
       startGame(); stopLoop();
@@ -104,13 +105,11 @@ async function sizeChecks(size, fonts) {
       let passed = 0, wait = 0;
       setTargetLane(0);
       for (let i = 0; i < 60000 && passed < 40 && gameState === 'playing'; i++) {
-        elapsedTime = seconds; const y = rows[0]?.car.y; update(1 / 120);
+        elapsedTime = seconds; update(1 / 120);
         if (!rows.length || gameState !== 'playing') continue;
-        const pace = rows[0].car.y - (y ?? rows[0].car.y);
         const shut = (rows[0].car.height + playerHeight) / 2 * (1 - HITBOX_SHRINK);
         const left = playerY + playerHeight / 2 + shut - rows[0].car.y;      // px until this row is behind the car
-        const free = 0.5 * laneWidth / PLAYER_LANE_CHANGE_SPEED;              // seconds the car can slide before it meets the middle lane
-        if (left / (pace * 120 || 1e9) > free) { wait = 0; continue; }
+        if (left > 0) { wait = 0; continue; }
         wait += 1 / 120; if (wait < 0.06) continue;
         rows.shift(); passed++; wait = 0; if (rows.length) setTargetLane(rows[0].open); else setTargetLane(passed % 2 ? 2 : 0);
       }
@@ -155,6 +154,15 @@ async function rotateCheck(size) {
   const after = await page.evaluate(place);
   check('turning keeps the lanes', after.lanes.length > 0 && [...after.lanes, ...after.items, ...after.tall].every((d) => d < 1), `${at} cars off their lane by ${after.lanes.map(Math.round)} px`);
   check('turning keeps the distance', after.gaps.slice(0, 2).every((g) => Math.abs(g - 180) <= 1), `${at} cars at ${after.gaps} px, were at 180`);
+  // The browser bar slides away on a phone held sideways: the cars grow a little, and one that was just clear must not hit.
+  if (w > h) {
+    await page.setViewportSize({ width: w, height: h - 60 });
+    await page.waitForTimeout(100);
+    await page.evaluate(() => {
+      obstacles = [{ laneIndex: 1, x: laneCenterX(1), y: playerY + playerHeight / 2 + (laneWidth * 0.95 + playerHeight) / 2 * (1 - HITBOX_SHRINK) + 1, width: laneWidth * 0.5, height: laneWidth * 0.95, color: '#ef5350' }];
+      invulnerableTimer = 0; playerLaneIndex = 1; playerX = playerTargetX = laneCenterX(1);
+    });
+  }
   await page.setViewportSize({ width: w, height: h });
   await page.waitForTimeout(150);
   const state = await page.evaluate(() => { for (let i = 0; i < 6; i++) update(1 / 60); return gameState; });
