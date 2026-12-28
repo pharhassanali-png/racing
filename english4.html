@@ -484,9 +484,17 @@ const st=n=>[1,2,3].map(i=>`<svg class="star ${i<=stars(n)?"":"off"}"><use href=
 const T=document.getElementById("toast");let tt;const toast=s=>{T.textContent=s;T.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>T.classList.remove("on"),2600)};
 const SY=window.speechSynthesis;if(SY)SY.getVoices();
 let warned=0;const warn=t=>{if(!warned){warned=1;toast(t)}};
-const speak=(s,more)=>{if(!SY||!window.SpeechSynthesisUtterance)return warn("القراءة الصوتية غير متوفرة في هذا المتصفح. جرّب Chrome أو Safari.");
- if(!more)SY.cancel();const x=new SpeechSynthesisUtterance(s.replace(/IQD/g,"dinars").replace(/_+/g," "));x.lang="en-GB";x.rate=.8;const v=SY.getVoices(),b=v.find(y=>/en.GB/i.test(y.lang))||v.find(y=>/^en/i.test(y.lang));if(b)x.voice=b;
- x.onerror=e=>{if(!/cancel|interrupt/.test(e.error))warn("لم يعمل الصوت. تأكد من وجود صوت إنكليزي في جهازك.")};SY.speak(x)};
+/* نختار أوضح صوت في الجهاز، لا أول صوت: أجهزة Apple فيها أصوات آلية ضمن الإنكليزية */
+const VX=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
+let VP={};try{const x=JSON.parse(localStorage.getItem("eng4v"));if(x&&typeof x==="object")VP=x}catch(e){}
+const vs=v=>{const k=v.name+" "+v.voiceURI;return(/premium/i.test(k)?40:/enhanced|natural|neural|google|siri/i.test(k)?30:0)+(/^en.GB/i.test(v.lang)?6:/^en.US/i.test(v.lang)?4:0)};
+const voices=()=>{const a=(SY?SY.getVoices():[]).filter(v=>/^en/i.test(v.lang)),g=a.filter(v=>!VX.test(v.name)&&!/eloquence|speech\.synthesis\.voice/i.test(v.voiceURI));return(g.length?g:a).map((v,i)=>[v,i]).sort((x,y)=>vs(y[0])-vs(x[0])||x[1]-y[1]).map(x=>x[0])};
+let hush=0;const speak=(s,more)=>{if(!SY||!window.SpeechSynthesisUtterance)return warn("القراءة الصوتية غير متوفرة في هذا المتصفح. جرّب Chrome أو Safari.");
+ const x=new SpeechSynthesisUtterance(s.replace(/IQD/g,"dinars").replace(/_+/g," "));const L=voices(),b=L.find(y=>y.voiceURI===VP.u)||L[0];x.lang="en-GB";x.rate=VP.r===.6?.6:.8;if(b){x.voice=b;x.lang=b.lang.replace("_","-")}
+ x.onerror=e=>{if(!/cancel|interrupt/.test(e.error))warn("لم يعمل الصوت. تأكد من وجود صوت إنكليزي في جهازك.")};
+ /* مهلة قصيرة بعد إيقاف صوت سابق حتى لا يُقطع أول الكلمة */
+ if(!more){clearTimeout(hush);hush=0;if(SY.speaking||SY.pending){SY.cancel();hush=setTimeout(()=>{hush=0;SY.speak(x)},120);return}}
+ if(more&&hush)setTimeout(()=>SY.speak(x),130);else SY.speak(x)};
 const snap=window.claude?.hot?.data;let test=null,les=null,query="";
 
 /* ===== الصفحة الرئيسية ===== */
@@ -566,10 +574,14 @@ const today=()=>{m.innerHTML=`<div class="w sec"><div class="box" id="g"></div><
  x.classList.add("ok");$$(".op button").forEach(y=>y.disabled=true);$(".fb").innerHTML=`<b>${en(w[0])}</b> ${w[1]}`;if(!h)speak(w[0]);les.i++;setTimeout(()=>g.isConnected&&g.contains(x)&&dr(),1300)})};dr()};
 
 /* ===== تقدّمي ===== */
+const vbox=()=>{const g=$("#vb");if(!g)return;const L=voices().slice(0,6),c=L.find(v=>v.voiceURI===VP.u)||L[0],o=(a,on,t)=>`<button class="btn ${on?"":"ghost"}" aria-pressed="${!!on}" ${a}>${t}</button>`;
+ g.innerHTML=`<p>جرّب الأصوات واختر الأوضح لطفلك. الاختيار يُحفظ على هذا الجهاز.</p><div class="row" style="justify-content:flex-start">${o('data-r=".8"',VP.r!==.6,"سرعة عادية")+o('data-r=".6"',VP.r===.6,"أبطأ")}</div>${L.length>1?`<div class="row" style="justify-content:flex-start">${L.map((v,i)=>o(`data-v="${i}"`,v===c,"صوت "+(i+1))).join("")}</div>`:""}`;
+ g.querySelectorAll("button").forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.r)VP.r=+d.r;else VP.u=L[d.v].voiceURI;try{localStorage.setItem("eng4v",JSON.stringify(VP))}catch(e){}const k=d.r?`[data-r="${d.r}"]`:`[data-v="${d.v}"]`;vbox();$("#vb "+k).focus();speak("Hello! This is a swing.")})};
+if(SY&&SY.addEventListener)SY.addEventListener("voiceschanged",vbox);
 const progress=()=>{const B=P.b||{},t=day(),K=Object.keys(B),live=P.d>=t-1?(P.s||0):0,due=POOL.filter(w=>B[w[0]]&&(B[w[0]][0]===0||B[w[0]][1]<=t));
  m.innerHTML=`<div class="w sec"><h1>تقدّمي</h1><div class="stat"><div><b>${K.length}</b>كلمة تعلمتها من ${POOL.length}</div><div><b>${live}</b>سلسلة الأيام</div><div><b>${U.reduce((s,u)=>s+stars(u.n),0)}</b>نجمة من 24</div></div>
  <h2 style="margin-top:36px">الوحدات</h2>${U.map(u=>{const n=u.W.filter(w=>B[w[0]]).length;return`<a class="pr" href="#u${u.n}" style="--c:${u.c};--on:${u.on}"><b class="k">${u.n}</b><span><strong>${u.ar}</strong> <small>${n} من ${u.W.length} كلمة${P["s"+u.n]?`، أفضل نتيجة ${P["s"+u.n]} من 10`:""}</small></span><span>${st(u.n)}</span><span class="bar"><i style="width:${n/u.W.length*100}%"></i></span></a>`}).join("")}
- <h2 style="margin-top:36px">كلمات تحتاج مراجعة</h2>${due.length?`<div class="wl">${due.map(w=>`<button data-say="${esc(w[0])}">${pic(w[2])}${en(w[0])}<span>${w[1]}</span></button>`).join("")}</div>`:`<p>${K.length?"لا توجد كلمات للمراجعة الآن. أحسنت!":"ابدأ أول درس، وستظهر هنا الكلمات التي تحتاج إلى مراجعة."}</p>`}<div class="row" style="justify-content:flex-start"><a class="btn" href="#today">${P.d===t?"درس إضافي":"ابدأ درس اليوم"}</a></div></div>`};
+ <h2 style="margin-top:36px">كلمات تحتاج مراجعة</h2>${due.length?`<div class="wl">${due.map(w=>`<button data-say="${esc(w[0])}">${pic(w[2])}${en(w[0])}<span>${w[1]}</span></button>`).join("")}</div>`:`<p>${K.length?"لا توجد كلمات للمراجعة الآن. أحسنت!":"ابدأ أول درس، وستظهر هنا الكلمات التي تحتاج إلى مراجعة."}</p>`}<div class="row" style="justify-content:flex-start"><a class="btn" href="#today">${P.d===t?"درس إضافي":"ابدأ درس اليوم"}</a></div><h2 style="margin-top:36px">الصوت</h2><div id="vb"></div></div>`;vbox()};
 
 /* ===== القاموس ===== */
 const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[’‘]/g,"'").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ئؤء]/g,"ء");
@@ -578,7 +590,7 @@ const dict=()=>{m.innerHTML=`<div class="w sec"><h1>القاموس</h1><p>${DICT
 /* ===== التنقل ===== */
 const toy=x=>{const h=$("#hw");if(h&&x.closest("#sc"))h.innerHTML=`<b>${en(x.dataset.say)} = ${POOL.find(w=>w[0]===x.dataset.say)[1]}</b>`};
 let last="";
-const route=()=>{const h=location.hash.slice(1)||"home",r=/^u([1-8])(?:-(\w+))?$/.exec(h);if(SY)SY.cancel();document.querySelectorAll(".bn a").forEach(a=>a.getAttribute("href")==="#"+(r||h==="home-units"?"home":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));const D=document.documentElement.style;
+const route=()=>{const h=location.hash.slice(1)||"home",r=/^u([1-8])(?:-(\w+))?$/.exec(h);clearTimeout(hush);hush=0;if(SY)SY.cancel();document.querySelectorAll(".bn a").forEach(a=>a.getAttribute("href")==="#"+(r||h==="home-units"?"home":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));const D=document.documentElement.style;
  if(r){const u=U[r[1]-1],t=V[r[2]]&&(r[2]!=="read"||u.T)?r[2]:"lessons";D.setProperty("--c",u.c);D.setProperty("--on",u.on);const same=last===r[1],y=scrollY;unit(u,t);const top=$(".tabs").offsetTop;scrollTo({top:same?Math.min(y,top):0,behavior:"instant"});last=r[1];return}
  last="";D.removeProperty("--c");D.removeProperty("--on");if(h==="words")dict();else if(h==="today")today();else if(h==="progress")progress();else home();const e=h==="home-units"&&document.getElementById(h);if(e)e.scrollIntoView();else scrollTo({top:0,behavior:"instant"})};
 document.addEventListener("click",e=>{const x=e.target.closest("[data-say]");if(x){speak(x.dataset.say);toy(x)}});
